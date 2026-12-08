@@ -143,18 +143,32 @@ def fetch(name: str, url: str, downloads: Path) -> Path:
     path = downloads / name
     if path.exists():
         return path
-    print(f"Downloading {url}")
+    # On a terminal the line is updated with the progress; in a log it is not.
+    live = sys.stdout.isatty()
+    print(f"Downloading {name}", end="" if live else "\n", flush=True)
     partial = path.with_name(path.name + ".part")
     try:
         with (
             urllib.request.urlopen(url, timeout=60) as response,
             partial.open("wb") as file,
         ):
-            shutil.copyfileobj(response, file)
+            size = int(response.headers.get("Content-Length") or 0)
+            while chunk := response.read(1 << 20):
+                file.write(chunk)
+                if live:
+                    done = file.tell()
+                    status = (
+                        f"{done * 100 // size}% of {size / 1e6:.0f} MB"
+                        if size
+                        else f"{done / 1e6:.0f} MB"
+                    )
+                    print(f"\rDownloading {name}  {status}", end="", flush=True)
         partial.replace(path)
     except OSError as error:
         raise BuildError(f"cannot download {url}: {error}") from error
     finally:
+        if live:
+            print()
         partial.unlink(missing_ok=True)
     return path
 
