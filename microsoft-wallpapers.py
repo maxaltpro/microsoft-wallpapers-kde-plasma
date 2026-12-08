@@ -5,8 +5,8 @@
 
 Downloads the wallpapers listed in wallpapers.json from Microsoft's servers,
 verifies their SHA-256 checksums and installs them as Plasma wallpaper
-packages, either directly or through a locally built deb or rpm package, so
-that the images never have to be redistributed.
+packages, either directly or through locally built deb or rpm packages (one
+per group), so that the images never have to be redistributed.
 
 Each wallpaper package is a directory:
 
@@ -21,6 +21,8 @@ Manifest format (wallpapers.json, next to this script):
     "sources"         Object mapping the file name of each download to its URL,
                       which must be HTTPS on a Microsoft domain.
     "wallpapers"      Object keyed by wallpaper Id (also the directory name):
+      "group"         Group of related wallpapers that can be installed on its
+                      own: lowercase letters, digits and hyphens.
       "metadata"      Wallpaper-specific metadata.json content, merged over the
                       common one; KPlugin.Id is set from the key.
       "images"        Light (or only) variant, list of images:
@@ -65,6 +67,7 @@ MARKER = "X-Microsoft-Wallpapers-Version"
 OFFICIAL_DOMAINS = ("microsoft.com", "microsoft.design", "aka.ms")
 VARIANTS = ("images", "images_dark")
 SHA256 = re.compile(r"[0-9a-f]{64}")
+GROUP = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
 
 class BuildError(Exception):
@@ -110,6 +113,21 @@ def official(url: str) -> bool:
     )
 
 
+def image_problems(image: dict, sources: dict, names: set[str]) -> list[str]:
+    """Return the problems of one image; names holds the variant's other files."""
+    problems = []
+    name = image.get("file", "")
+    if not plain(name):
+        problems.append("'file' is not a plain file name")
+    if name in names:
+        problems.append("listed twice")
+    if image.get("source") not in sources:
+        problems.append(f"unknown source {image.get('source')!r}")
+    if not SHA256.fullmatch(image.get("sha256", "")):
+        problems.append("'sha256' is not 64 lowercase hex digits")
+    return problems
+
+
 def check(manifest: dict) -> list[str]:
     """Return the problems found in the manifest."""
     problems = []
@@ -121,6 +139,10 @@ def check(manifest: dict) -> list[str]:
             problems.append(f"sources/{name}: not an official Microsoft HTTPS URL")
     used = set()
     for wallpaper_id, entry in manifest["wallpapers"].items():
+        if not GROUP.fullmatch(entry.get("group", "")):
+            problems.append(
+                f"{wallpaper_id}: 'group' is not lowercase letters, digits and hyphens"
+            )
         if not entry.get("images"):
             problems.append(f"{wallpaper_id}: no images")
         for variant in VARIANTS:
@@ -128,20 +150,21 @@ def check(manifest: dict) -> list[str]:
             for image in entry.get(variant, []):
                 name = image.get("file", "")
                 where = f"{wallpaper_id}/{variant}/{name}"
-                if not plain(name):
-                    problems.append(f"{where}: 'file' is not a plain file name")
-                if name in names:
-                    problems.append(f"{where}: listed twice")
+                for problem in image_problems(image, sources, names):
+                    problems.append(f"{where}: {problem}")
                 names.add(name)
-                source = image.get("source")
-                if source not in sources:
-                    problems.append(f"{where}: unknown source {source!r}")
-                used.add(source)
-                if not SHA256.fullmatch(image.get("sha256", "")):
-                    problems.append(f"{where}: 'sha256' is not 64 lowercase hex digits")
+                used.add(image.get("source"))
     for name in sorted(sources.keys() - used):
         problems.append(f"sources/{name}: not used by any image")
     return problems
+
+
+def groups(wallpapers: dict) -> dict[str, list[str]]:
+    """Return the wallpaper Ids of each group, sorted by group name."""
+    result = {}
+    for wallpaper_id, entry in wallpapers.items():
+        result.setdefault(entry["group"], []).append(wallpaper_id)
+    return dict(sorted(result.items()))
 
 
 def fetch(name: str, url: str, downloads: Path) -> Path:
@@ -258,8 +281,9 @@ def install(wallpapers: dict, manifest: dict, downloads: Path, target: Path) -> 
     return 1 if failed else 0
 
 
-def remove(target: Path) -> int:
-    wallpapers = installed(target)
+def remove(target: Path, only: set[str] | None) -> int:
+    """Remove installed wallpapers: those in only, or all if it is None."""
+    wallpapers = [i for i in installed(target) if only is None or i in only]
     for wallpaper_id in wallpapers:
         shutil.rmtree(target / wallpaper_id)
         print(f"Removed {wallpaper_id}")
@@ -270,38 +294,39 @@ def remove(target: Path) -> int:
     return 0
 
 
-def build_deb(root: Path, version: str) -> Path:
+def build_deb(root: Path, name: str, summary: str, version: str) -> Path:
     size = sum(path.stat().st_size for path in root.rglob("*") if path.is_file())
     description = "\n".join(f" {line}" for line in DESCRIPTION.splitlines())
     control = root / "DEBIAN" / "control"
     control.parent.mkdir()
     control.write_text(
-        f"Package: {NAME}\n"
+        f"Package: {name}\n"
         f"Version: {version}\n"
         "Architecture: all\n"
         f"Maintainer: {MAINTAINER}\n"
         f"Installed-Size: {-(-size // 1024)}\n"
         "Section: kde\n"
         "Priority: optional\n"
-        f"Description: {SUMMARY}\n"
+        f"Description: {summary}\n"
         f"{description}\n",
         encoding="utf-8",
     )
-    path = Path.cwd() / f"{NAME}_{version}_all.deb"
+    path = Path.cwd() / f"{name}_{version}_all.deb"
     # The images are compressed already; compressing them again only costs time.
     command = ["dpkg-deb", "--root-owner-group", "-Znone", "--build", root, path]
     subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
     return path
 
 
-def build_rpm(root: Path, work: Path, version: str, wallpaper_ids: list[str]) -> Path:
-    files = "\n".join(f"/{PACKAGE_TARGET}/{i}" for i in wallpaper_ids)
-    spec = work / f"{NAME}.spec"
+def build_rpm(root: Path, work: Path, name: str, summary: str, version: str) -> Path:
+    folders = sorted((root / PACKAGE_TARGET).iterdir())
+    files = "\n".join(f"/{PACKAGE_TARGET}/{folder.name}" for folder in folders)
+    spec = work / f"{name}.spec"
     spec.write_text(
-        f"Name: {NAME}\n"
+        f"Name: {name}\n"
         f"Version: {version}\n"
         "Release: 1\n"
-        f"Summary: {SUMMARY}\n"
+        f"Summary: {summary}\n"
         f"License: {LICENSE}\n"
         "BuildArch: noarch\n"
         "\n"
@@ -337,10 +362,11 @@ def build_rpm(root: Path, work: Path, version: str, wallpaper_ids: list[str]) ->
         spec,
     ]
     subprocess.run(command, check=True)
-    return Path.cwd() / f"{NAME}-{version}-1.noarch.rpm"
+    return Path.cwd() / f"{name}-{version}-1.noarch.rpm"
 
 
-def package(fmt: str, wallpapers: dict, manifest: dict, downloads: Path) -> int:
+def package(fmt: str, selection: dict, manifest: dict, downloads: Path) -> int:
+    """Build one package per group in selection, which maps groups to Ids."""
     tool, provider, installer = {
         "deb": ("dpkg-deb", "dpkg", "apt"),
         "rpm": ("rpmbuild", "rpm-build", "dnf"),
@@ -348,34 +374,58 @@ def package(fmt: str, wallpapers: dict, manifest: dict, downloads: Path) -> int:
     if not shutil.which(tool):
         print(f"error: {tool} not found; install {provider} first", file=sys.stderr)
         return 1
-    with tempfile.TemporaryDirectory() as work:
-        root = Path(work) / "root"
-        target = root / PACKAGE_TARGET
-        target.mkdir(parents=True)
-        if write_all(wallpapers, manifest, downloads, target, "Added"):
-            print("error: package not built, some wallpapers failed", file=sys.stderr)
-            return 1
-        try:
-            if fmt == "deb":
-                path = build_deb(root, manifest["version"])
-            else:
-                path = build_rpm(
-                    root, Path(work), manifest["version"], list(wallpapers)
+    version = manifest["version"]
+    built, failed = [], []
+    for group, ids in selection.items():
+        name, summary = f"{NAME}-{group}", f"{SUMMARY} ({group})"
+        wallpapers = {i: manifest["wallpapers"][i] for i in ids}
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work) / "root"
+            target = root / PACKAGE_TARGET
+            target.mkdir(parents=True)
+            if write_all(wallpapers, manifest, downloads, target, "Added"):
+                print(
+                    f"error: {name}: not built, some wallpapers failed", file=sys.stderr
                 )
-        except subprocess.CalledProcessError as error:
-            print(
-                f"error: {tool} failed with exit status {error.returncode}",
-                file=sys.stderr,
-            )
-            return 1
-    print(f"Built {path}")
-    print(f"Install it with: sudo {installer} install ./{path.name}")
-    return 0
+                failed.append(name)
+                continue
+            try:
+                if fmt == "deb":
+                    path = build_deb(root, name, summary, version)
+                else:
+                    path = build_rpm(root, Path(work), name, summary, version)
+            except subprocess.CalledProcessError as error:
+                print(
+                    f"error: {name}: {tool} failed with exit status {error.returncode}",
+                    file=sys.stderr,
+                )
+                failed.append(name)
+                continue
+        print(f"Built {path}")
+        built.append(path)
+    if built:
+        files = " ".join(f"./{path.name}" for path in built)
+        print(f"Install with: sudo {installer} install {files}")
+    return 1 if failed else 0
 
 
-def parse_args(version: str) -> argparse.Namespace:
+def parse_args(manifest: dict) -> argparse.Namespace:
+    by_group = groups(manifest["wallpapers"])
+    width = max(map(len, by_group))
+    epilog = "groups (number of wallpapers):\n" + "\n".join(
+        f"  {group:<{width}}  {len(ids)}" for group, ids in by_group.items()
+    )
     parser = argparse.ArgumentParser(
-        description="Install Microsoft wallpapers on KDE Plasma.", add_help=False
+        description="Install Microsoft wallpapers on KDE Plasma.",
+        epilog=epilog,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        add_help=False,
+    )
+    parser.add_argument(
+        "groups",
+        nargs="*",
+        metavar="GROUP",
+        help="act only on these groups, listed below (default: all)",
     )
     actions = parser.add_argument_group("actions (exactly one)")
     action = actions.add_mutually_exclusive_group(required=True)
@@ -412,7 +462,7 @@ def parse_args(version: str) -> argparse.Namespace:
         "-V",
         "--version",
         action="version",
-        version=f"{NAME} {version}",
+        version=f"{NAME} {manifest['version']}",
         help="show the version and exit",
     )
     args = parser.parse_args()
@@ -423,6 +473,9 @@ def parse_args(version: str) -> argparse.Namespace:
         )
     if args.remove and args.downloads:
         parser.error("--downloads does not apply to --remove")
+    unknown = sorted(set(args.groups) - by_group.keys())
+    if unknown:
+        parser.error(f"unknown group: {', '.join(unknown)}; see --help for the list")
     root = os.geteuid() == 0
     if args.system and not root:
         parser.error("--system needs root: run with sudo")
@@ -441,27 +494,30 @@ def main() -> int:
     except (OSError, ValueError, BuildError) as error:
         print(f"error: {MANIFEST}: {error}", file=sys.stderr)
         return 1
-    args = parse_args(manifest["version"])
-    # Some servers (microsoft.design) refuse Python's default user agent.
-    opener = urllib.request.build_opener()
-    opener.addheaders = [("User-Agent", f"{NAME}/{manifest['version']}")]
-    urllib.request.install_opener(opener)
-    target = SYSTEM_TARGET if args.system else user_target()
-    if args.remove:
-        return remove(target)
-
-    wallpapers = manifest["wallpapers"]
     problems = check(manifest)
     if problems:
         for problem in problems:
             print(f"error: {problem}", file=sys.stderr)
         return 1
+    args = parse_args(manifest)
+    # Some servers (microsoft.design) refuse Python's default user agent.
+    opener = urllib.request.build_opener()
+    opener.addheaders = [("User-Agent", f"{NAME}/{manifest['version']}")]
+    urllib.request.install_opener(opener)
+    by_group = groups(manifest["wallpapers"])
+    selection = {group: by_group[group] for group in args.groups or by_group}
+    wallpapers = {
+        i: manifest["wallpapers"][i] for ids in selection.values() for i in ids
+    }
+    target = SYSTEM_TARGET if args.system else user_target()
+    if args.remove:
+        return remove(target, set(wallpapers) if args.groups else None)
 
     with tempfile.TemporaryDirectory() as temporary:
         downloads = args.downloads or Path(temporary)
         downloads.mkdir(parents=True, exist_ok=True)
         if args.package:
-            return package(args.package, wallpapers, manifest, downloads)
+            return package(args.package, selection, manifest, downloads)
         return install(wallpapers, manifest, downloads, target)
 
 

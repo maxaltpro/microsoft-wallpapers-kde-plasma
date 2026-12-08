@@ -29,6 +29,7 @@
     },
     "wallpapers": {
         "Microsoft365Vision": {
+            "group": "365-vision",
             "metadata": {
                 "KPlugin": {
                     "Name": "Microsoft 365 Vision"
@@ -45,6 +46,7 @@
             "images_dark": []
         },
         "MicrosoftAbstractDreamscapes1": {
+            "group": "abstract-dreamscapes",
             "metadata": {
                 "KPlugin": {
                     "Name": "Abstract Dreamscapes — 1"
@@ -68,6 +70,7 @@
             ]
         },
         "MicrosoftAbstractDreamscapes2": {
+            "group": "abstract-dreamscapes",
             "metadata": {
                 "KPlugin": {
                     "Name": "Abstract Dreamscapes — 2"
@@ -91,6 +94,7 @@
             ]
         },
         "MicrosoftAbstractDreamscapes3": {
+            "group": "abstract-dreamscapes",
             "metadata": {
                 "KPlugin": {
                     "Name": "Abstract Dreamscapes — 3"
@@ -114,6 +118,7 @@
             ]
         },
         "MicrosoftAbstractDreamscapes4": {
+            "group": "abstract-dreamscapes",
             "metadata": {
                 "KPlugin": {
                     "Name": "Abstract Dreamscapes — 4"
@@ -137,6 +142,7 @@
             ]
         },
         "MicrosoftAbstractDreamscapes5": {
+            "group": "abstract-dreamscapes",
             "metadata": {
                 "KPlugin": {
                     "Name": "Abstract Dreamscapes — 5"
@@ -160,6 +166,7 @@
             ]
         },
         "MicrosoftAnniversary50Mahjong": {
+            "group": "50th-anniversary",
             "metadata": {
                 "KPlugin": {
                     "Name": "Microsoft 50th Anniversary — Mahjong"
@@ -195,6 +202,7 @@
             ]
         },
         "MicrosoftAnniversary50Solitaire": {
+            "group": "50th-anniversary",
             "metadata": {
                 "KPlugin": {
                     "Name": "Microsoft 50th Anniversary — Solitaire"
@@ -230,6 +238,7 @@
             ]
         },
         "MicrosoftAnniversary50Tulips": {
+            "group": "50th-anniversary",
             "metadata": {
                 "KPlugin": {
                     "Name": "Microsoft 50th Anniversary — Tulips"
@@ -265,6 +274,7 @@
             ]
         },
         "MicrosoftAnniversary50Windows": {
+            "group": "50th-anniversary",
             "metadata": {
                 "KPlugin": {
                     "Name": "Microsoft 50th Anniversary — Windows"
@@ -300,6 +310,7 @@
             ]
         },
         "MicrosoftDesignToCode": {
+            "group": "design-to-code",
             "metadata": {
                 "KPlugin": {
                     "Name": "Design to Code"
@@ -316,6 +327,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiAnimals": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Animals"
@@ -332,6 +344,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiBlue": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Blue"
@@ -348,6 +361,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiBreakfast": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Breakfast"
@@ -364,6 +378,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiFace": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Face"
@@ -380,6 +395,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiFood": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Food"
@@ -396,6 +412,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiGreen": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Green"
@@ -412,6 +429,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiHot": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Hot"
@@ -428,6 +446,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiInterface": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Interface"
@@ -444,6 +463,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiMechanic": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Mechanic"
@@ -460,6 +480,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiOcean": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Ocean"
@@ -476,6 +497,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiRainbow": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Rainbow"
@@ -492,6 +514,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiRed": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Red"
@@ -508,6 +531,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiSpace": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Space"
@@ -524,6 +548,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiThumbsUp": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Thumbs Up"
@@ -540,6 +565,7 @@
             "images_dark": []
         },
         "MicrosoftFluentEmojiVehicles": {
+            "group": "fluent-emoji",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluent Emoji — Vehicles"
@@ -556,6 +582,7 @@
             "images_dark": []
         },
         "MicrosoftFluidTextures1": {
+            "group": "fluid-textures",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluid Textures — 1"
@@ -579,6 +606,7 @@
             ]
         },
         "MicrosoftFluidTextures2": {
+            "group": "fluid-textures",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluid Textures — 2"
@@ -602,6 +630,7 @@
             ]
         },
         "MicrosoftFluidTextures3": {
+            "group": "fluid-textures",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluid Textures — 3"
@@ -625,6 +654,7 @@
             ]
         },
         "MicrosoftFluidTextures4": {
+            "group": "fluid-textures",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluid Textures — 4"
@@ -648,6 +678,7 @@
             ]
         },
         "MicrosoftFluidTextures5": {
+            "group": "fluid-textures",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluid Textures — 5"
@@ -671,6 +702,7 @@
             ]
         },
         "MicrosoftFluidTextures6": {
+            "group": "fluid-textures",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluid Textures — 6"
@@ -694,6 +726,7 @@
             ]
         },
         "MicrosoftFluidTextures7": {
+            "group": "fluid-textures",
             "metadata": {
                 "KPlugin": {
                     "Name": "Fluid Textures — 7"
@@ -717,6 +750,7 @@
             ]
         },
         "MicrosoftIconCelebration": {
+            "group": "icon-celebration",
             "metadata": {
                 "KPlugin": {
                     "Name": "Icon Celebration"
@@ -739,6 +773,7 @@
             "images_dark": []
         },
         "MicrosoftNostalgicClippy": {
+            "group": "nostalgic",
             "metadata": {
                 "KPlugin": {
                     "Name": "Nostalgic — Clippy"
@@ -755,6 +790,7 @@
             "images_dark": []
         },
         "MicrosoftNostalgicPaint": {
+            "group": "nostalgic",
             "metadata": {
                 "KPlugin": {
                     "Name": "Nostalgic — Paint"
@@ -771,6 +807,7 @@
             "images_dark": []
         },
         "MicrosoftNostalgicSolitaire": {
+            "group": "nostalgic",
             "metadata": {
                 "KPlugin": {
                     "Name": "Nostalgic — Solitaire"
@@ -787,6 +824,7 @@
             "images_dark": []
         },
         "MicrosoftNostalgicWindowsXPBliss": {
+            "group": "nostalgic",
             "metadata": {
                 "KPlugin": {
                     "Name": "Nostalgic — Bliss"
@@ -803,6 +841,7 @@
             "images_dark": []
         },
         "MicrosoftOpalineBlue": {
+            "group": "opaline",
             "metadata": {
                 "KPlugin": {
                     "Name": "Opaline — Blue"
@@ -826,6 +865,7 @@
             ]
         },
         "MicrosoftOpalineGreen": {
+            "group": "opaline",
             "metadata": {
                 "KPlugin": {
                     "Name": "Opaline — Green"
@@ -849,6 +889,7 @@
             ]
         },
         "MicrosoftOpalineOrange": {
+            "group": "opaline",
             "metadata": {
                 "KPlugin": {
                     "Name": "Opaline — Orange"
@@ -872,6 +913,7 @@
             ]
         },
         "MicrosoftOpalinePurple": {
+            "group": "opaline",
             "metadata": {
                 "KPlugin": {
                     "Name": "Opaline — Purple"
@@ -895,6 +937,7 @@
             ]
         },
         "MicrosoftOpalineYellow": {
+            "group": "opaline",
             "metadata": {
                 "KPlugin": {
                     "Name": "Opaline — Yellow"
@@ -918,6 +961,7 @@
             ]
         },
         "MicrosoftWindowsColorWavesBluePurple": {
+            "group": "windows-color-waves",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Color Waves — Blue Purple"
@@ -941,6 +985,7 @@
             ]
         },
         "MicrosoftWindowsColorWavesGreenBlue": {
+            "group": "windows-color-waves",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Color Waves — Green Blue"
@@ -964,6 +1009,7 @@
             ]
         },
         "MicrosoftWindowsColorWavesOrange": {
+            "group": "windows-color-waves",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Color Waves — Orange"
@@ -987,6 +1033,7 @@
             ]
         },
         "MicrosoftWindowsColorWavesPinkOrange": {
+            "group": "windows-color-waves",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Color Waves — Pink Orange"
@@ -1010,6 +1057,7 @@
             ]
         },
         "MicrosoftWindowsColorWavesPurple": {
+            "group": "windows-color-waves",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Color Waves — Purple"
@@ -1033,6 +1081,7 @@
             ]
         },
         "MicrosoftWindowsColorWavesYellow": {
+            "group": "windows-color-waves",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Color Waves — Yellow"
@@ -1056,6 +1105,7 @@
             ]
         },
         "MicrosoftWindowsInsiderAnniversary10": {
+            "group": "windows-insider",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Insider Program 10th Anniversary"
@@ -1091,6 +1141,7 @@
             ]
         },
         "MicrosoftWindowsInsiderAnniversary11": {
+            "group": "windows-insider",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Insider Program 11th Anniversary"
@@ -1126,6 +1177,7 @@
             ]
         },
         "MicrosoftWindowsInsiderAnniversary12Blue": {
+            "group": "windows-insider",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Insider Program 12th Anniversary — Blue"
@@ -1149,6 +1201,7 @@
             ]
         },
         "MicrosoftWindowsInsiderAnniversary12Green": {
+            "group": "windows-insider",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Insider Program 12th Anniversary — Green"
@@ -1172,6 +1225,7 @@
             ]
         },
         "MicrosoftWindowsInsiderAnniversary12Monochrome": {
+            "group": "windows-insider",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Insider Program 12th Anniversary — Monochrome"
@@ -1195,6 +1249,7 @@
             ]
         },
         "MicrosoftWindowsInsiderAnniversary12Orange": {
+            "group": "windows-insider",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Insider Program 12th Anniversary — Orange"
@@ -1218,6 +1273,7 @@
             ]
         },
         "MicrosoftWindowsInsiderAnniversary12Purple": {
+            "group": "windows-insider",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Insider Program 12th Anniversary — Purple"
@@ -1241,6 +1297,7 @@
             ]
         },
         "MicrosoftWindowsInsiderAnniversary7": {
+            "group": "windows-insider",
             "metadata": {
                 "KPlugin": {
                     "Name": "Windows Insider Program 7th Anniversary"
