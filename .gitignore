@@ -1,0 +1,6 @@
+# Locally built packages
+/*.deb
+/*.rpm
+
+# Claude Code session state
+/.claude/

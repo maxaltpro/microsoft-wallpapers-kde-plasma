@@ -1,0 +1,1226 @@
+{
+    "version": "2026.12.08",
+    "metadata": {
+        "KPlugin": {
+            "Authors": [
+                {
+                    "Name": "Microsoft Corporation"
+                }
+            ],
+            "License": "Proprietary"
+        }
+    },
+    "wallpapers": {
+        "Microsoft365Vision": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Microsoft 365 Vision"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/Microsoft365_Vision.zip",
+                    "extract": "Microsoft365_Vision/microsoft365_vision.jpg",
+                    "sha256": "c305d7a617f0223eaaf31978d940691560ac54b8b7e3e5cf1009f717faff7dc0"
+                }
+            ]
+        },
+        "MicrosoftAbstractDreamscapes1": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Abstract Dreamscapes — 1"
+                }
+            },
+            "images": [
+                {
+                    "file": "3680x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2024/12/Abstract-Dreamscapes.zip",
+                    "extract": "Abstract Dreamscapes (1).png",
+                    "sha256": "1bd69b05a8be8b081e1852bf4b4313e7ab73bfdcc36cfc19f5584e925b1ac3f1"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3680x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2024/12/Abstract-Dreamscapes.zip",
+                    "extract": "Abstract Dreamscapes (6).png",
+                    "sha256": "1e719f7c5a38e8dad483b67be02572da7e16c45bdac21a2249dd662a7e330340"
+                }
+            ]
+        },
+        "MicrosoftAbstractDreamscapes2": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Abstract Dreamscapes — 2"
+                }
+            },
+            "images": [
+                {
+                    "file": "3680x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2024/12/Abstract-Dreamscapes.zip",
+                    "extract": "Abstract Dreamscapes (4).png",
+                    "sha256": "d3a03383fa7f95a09eb14e0c10e5b0276ab433002e110adf735fdbed1fb218b0"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3680x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2024/12/Abstract-Dreamscapes.zip",
+                    "extract": "Abstract Dreamscapes (2).png",
+                    "sha256": "0153c42da04e0904f4c29f4c72ab05058dafade32777b7f07fac7b881408eeee"
+                }
+            ]
+        },
+        "MicrosoftAbstractDreamscapes3": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Abstract Dreamscapes — 3"
+                }
+            },
+            "images": [
+                {
+                    "file": "3680x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2024/12/Abstract-Dreamscapes.zip",
+                    "extract": "Abstract Dreamscapes (5).png",
+                    "sha256": "8c5d371990d925f7e7e173b016965b5b8c35e121d076b93ec7566fe3d1f18b7d"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3680x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2024/12/Abstract-Dreamscapes.zip",
+                    "extract": "Abstract Dreamscapes (3).png",
+                    "sha256": "b7af3bcbf6e733e5878ef8e78983f84df4412c1e3d6a8f2321423302f39c1251"
+                }
+            ]
+        },
+        "MicrosoftAbstractDreamscapes4": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Abstract Dreamscapes — 4"
+                }
+            },
+            "images": [
+                {
+                    "file": "3680x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2024/12/Abstract-Dreamscapes.zip",
+                    "extract": "Abstract Dreamscapes (9).png",
+                    "sha256": "641bf077e55bdaa89e810c66a1dab6c386fe05644445123c35d60b328bf3e6b3"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3680x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2024/12/Abstract-Dreamscapes.zip",
+                    "extract": "Abstract Dreamscapes (7).png",
+                    "sha256": "230d2cd8db95d052d1083e4f4734fcaa14b5aeb8857a7f5cfd6844f3c5735e76"
+                }
+            ]
+        },
+        "MicrosoftAbstractDreamscapes5": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Abstract Dreamscapes — 5"
+                }
+            },
+            "images": [
+                {
+                    "file": "3680x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2024/12/Abstract-Dreamscapes.zip",
+                    "extract": "Abstract Dreamscapes (10).png",
+                    "sha256": "da11c5ebb1ee05f32f76f9486305f4c921d61cac79eee90069bd9bea788b70d8"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3680x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2024/12/Abstract-Dreamscapes.zip",
+                    "extract": "Abstract Dreamscapes (8).png",
+                    "sha256": "f6200afbac7f001b3b193dd700ae0df0359f5f765477b1906fe60aa714d63db4"
+                }
+            ]
+        },
+        "MicrosoftAnniversary50Mahjong": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Microsoft 50th Anniversary — Mahjong"
+                }
+            },
+            "images": [
+                {
+                    "file": "3440x1400.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Mahjong_Light_Wide.jpg",
+                    "sha256": "9e0b3c8cac73d6e764d8b16b6f8031c4b1332573c92b8e4b60535824d802eeca"
+                },
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Mahjong_Light_4k.jpg",
+                    "sha256": "bfa998007d151849ff48829abe17556f5648da8add1dc47a65f65249146ff18e"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3440x1400.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Mahjong_Dark_Wide.jpg",
+                    "sha256": "0a2c2a090b5569d6cc472520c52fa144b6410061edb691f45d405f9ca0a13c30"
+                },
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Mahjong_Dark_4k.jpg",
+                    "sha256": "369f2b2ef26db628e753ccf8af51952994ae2bc267820d36a0108c91b3524e3f"
+                }
+            ]
+        },
+        "MicrosoftAnniversary50Solitaire": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Microsoft 50th Anniversary — Solitaire"
+                }
+            },
+            "images": [
+                {
+                    "file": "3468x1440.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Solitaire_Light_Wide.jpg",
+                    "sha256": "1cddec8e65aa8b0c0976d5e31b90274979101eecc93616edf7ceef93982ca542"
+                },
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Solitaire_Light_4k.jpg",
+                    "sha256": "8ba99b67887cbcc5b42fd0776d6c957fd79f44283f155306bb0ffc07060e2525"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3468x1440.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Solitaire_Dark_Wide.jpg",
+                    "sha256": "826f809c48e78d3285951f2cd1e8be98f49c25ecad2d7d780db6577b271da10f"
+                },
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Solitaire_Dark_4k.jpg",
+                    "sha256": "892455f3790f61cd0491dfea2a647861c0751e98273cd1cacc58eaefa47ed705"
+                }
+            ]
+        },
+        "MicrosoftAnniversary50Tulips": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Microsoft 50th Anniversary — Tulips"
+                }
+            },
+            "images": [
+                {
+                    "file": "3468x1440.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Tulips_Light_Wide.jpg",
+                    "sha256": "b709a2b208f63cc3cacdb44bf35d61c41a4fbbf3eab9a7207bd5da82c0a6911a"
+                },
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Tulips_Light_4k.jpg",
+                    "sha256": "f4e6dd69de33c54d85ca9898ae0140c9c0aa0bbcd76953f71de0151e7aebe58a"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3468x1440.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Tulips_Dark_Wide.jpg",
+                    "sha256": "8e74b5ce9ea60d80cfa907e95fe6d9e6d721843e750e52717604a178cd266a42"
+                },
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Tulips_Dark_4k.jpg",
+                    "sha256": "0beadb3c2fcbbbc261e667380da1755f7a1d222ccc4ba2f461042cfe62379227"
+                }
+            ]
+        },
+        "MicrosoftAnniversary50Windows": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Microsoft 50th Anniversary — Windows"
+                }
+            },
+            "images": [
+                {
+                    "file": "3440x1400.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Windows_Light_Wide.jpg",
+                    "sha256": "edda8f77931357cdaa2b9a45c2ec56bd778ec245fe7a946b94b18a1bcbcaaf64"
+                },
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Windows_Light_4k.jpg",
+                    "sha256": "ca89b1f0baa0a73c54e2f579d9af2c4440d5d1fb5683e2676b0e77148863e195"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3440x1400.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Windows_Dark_Wide.jpg",
+                    "sha256": "d4747d0265d0dac4be816734cd0ee290bc4b95963064bc14a71640ed137d96b9"
+                },
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://unlocked.microsoft.com/wp-content/uploads/2025/03/50th-windows-wallpapers.zip",
+                    "extract": "Microsoft_50th_Windows_Dark_4k.jpg",
+                    "sha256": "7561cc9ec8ddb15e3241b173e0431d3b3217d863fc0e5697b50cd0ed4172934b"
+                }
+            ]
+        },
+        "MicrosoftDesignToCode": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Design to Code"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2860.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/Design_to_Code-1.zip",
+                    "extract": "design_to_code_wallpaper.png",
+                    "sha256": "bad6b0239a4f2faf13bdbf17a7d9579ef61f62d7a261bfd20f8073e8ac1a2215"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiAnimals": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Animals"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_190_v002_4k_1054.jpg",
+                    "sha256": "121e102c838a27fbda8ac258e3b69ba69a991d76752c8dfa4f7a420d07908d24"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiBlue": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Blue"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_310_v002_4k_1058.jpg",
+                    "sha256": "5300dec01155b3c4decd1f93b290c9b03cd98b82625732efc36285320d69f4eb"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiBreakfast": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Breakfast"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_080_v002_4k_1035.jpg",
+                    "sha256": "2384cc840f38877b9b03b9a7ea880f1a258c2fd07bd5af5d4ad0c5e8ba827946"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiFace": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Face"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_210_v002_4k_1065.jpg",
+                    "sha256": "56fe53223ec81356bff7cbaafcec91d9577fe4a463451c05d6290c5af947367b"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiFood": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Food"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_090_v002_4k_1020.jpg",
+                    "sha256": "0b91add6f16a7c7e803647955297f7d484bdfb0f45c38106a6a7c0ce9d318328"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiGreen": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Green"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_310_v002_4k_1035.jpg",
+                    "sha256": "1f135bf9197e4988458d87ff98255cc147c59b4495afbc63ff295cee1d7d45ed"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiHot": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Hot"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_070_v002_4k_1057.jpg",
+                    "sha256": "c2e6d372163f2f8ad9d15e637fd02fde010f4d035c0a7bdb446d8d456e48ab89"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiInterface": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Interface"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_380_v002_4k_1035.jpg",
+                    "sha256": "7caf43b1b5acc6af1df498c1ad392958a23371201d9ed29fb9fce61abace79e2"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiMechanic": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Mechanic"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_180_v002_4k_1015.jpg",
+                    "sha256": "6fe2e5877b6bb238cad92ef2d4a878c84d61d65c58c50e5fc7a19ad43178bd85"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiOcean": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Ocean"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_290_v002_4k_1070.jpg",
+                    "sha256": "f2bc38805417802a29a8a10fb060a1a79fa8d2ebbeb37910d4d124b439b2be35"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiRainbow": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Rainbow"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_310_v002_4k_1084.jpg",
+                    "sha256": "74b47d0dd09e9e596d88237538d50d6634b211406375cdda47490673d6859711"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiRed": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Red"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_310_v002_4k_1015.jpg",
+                    "sha256": "a0579a6338f9f4051eb8a2d0617436bbe33372dcbf37c5d8e88e997de94e8fbf"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiSpace": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Space"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_250_v002_4k_1045.jpg",
+                    "sha256": "31ae28d66ca972aa3569a57e09bff6fb7d1e13086c25f7b2a842898b2a2bfaf6"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiThumbsUp": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Thumbs Up"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_300_v003_4k_1015.jpg",
+                    "sha256": "18447eb69f5e5650bedc5e95588d977aa90da628b73772203cc8ec3762526228"
+                }
+            ]
+        },
+        "MicrosoftFluentEmojiVehicles": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluent Emoji — Vehicles"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/fluent_emoji-1.zip",
+                    "extract": "MS_EMOJI_300_v003_4k_1106.jpg",
+                    "sha256": "e09a91327345201192ad7c7c69f66d130db0282651fb6e4a0be923f4a04066c8"
+                }
+            ]
+        },
+        "MicrosoftFluidTextures1": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluid Textures — 1"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (14).png",
+                    "sha256": "3c2e8c2a526202379512f77111f25d8bc49206acb06b97ca2fbb9f43e9aff5f9"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (1).png",
+                    "sha256": "1e07df924b99fc23247da085ce585a32cc1df227f2db7a7981ecbabdd73e8ab6"
+                }
+            ]
+        },
+        "MicrosoftFluidTextures2": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluid Textures — 2"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (10).png",
+                    "sha256": "b3a99202ad9857e30559dd283df469041c2872f50241d651632791e757d71b30"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (2).png",
+                    "sha256": "e857e9b3163d1d54dcc047f8785d5e29ddfe25eb66ebb99ee04e00649392d6bc"
+                }
+            ]
+        },
+        "MicrosoftFluidTextures3": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluid Textures — 3"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (13).png",
+                    "sha256": "08a639550ef8eee3ad5c7cc8f4f63f504a65d543289dfaa4511aa2b4f27d30e1"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (3).png",
+                    "sha256": "96f7fa21cf571b9560f9ed597040fda2f4c659387e636f396ea8320e99177e6f"
+                }
+            ]
+        },
+        "MicrosoftFluidTextures4": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluid Textures — 4"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (9).png",
+                    "sha256": "6864f71aa76e973ca29c2eafa290c3346f8aaf0271500a582f14b8a73ee103ad"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (4).png",
+                    "sha256": "4295455468342c136aa25d42a12eb3f12330e1e13b290c39c6253d2a0fdb1567"
+                }
+            ]
+        },
+        "MicrosoftFluidTextures5": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluid Textures — 5"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (5).png",
+                    "sha256": "10c72892922df18539bbc34e16261071a1f3555abff57479218ca8e3e51b708b"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (6).png",
+                    "sha256": "fe348e034011e1faed26dc102b726cab72f8197cb004b077bc8942c0b450fdf6"
+                }
+            ]
+        },
+        "MicrosoftFluidTextures6": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluid Textures — 6"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (11).png",
+                    "sha256": "fb3e3babcef99c5150b05009171c3b578ac368c0468593737c269a6eb8dfee94"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (7).png",
+                    "sha256": "c2789903e720264e82c874d77ae1842026eb8d557af2d23c1c5a3fc57f60eeb6"
+                }
+            ]
+        },
+        "MicrosoftFluidTextures7": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Fluid Textures — 7"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (12).png",
+                    "sha256": "a6dbf5bc64948a2ce820c8115512a6a41ef76e5f40fcc6f1b63bd56d3414b581"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/01/Fluid-Textures.zip",
+                    "extract": "Fluid Textures (8).png",
+                    "sha256": "b887ca6a2fba12b7dd454b9ff1bd77e44476fb5774a9b7c93dbdd3d2d29a68f4"
+                }
+            ]
+        },
+        "MicrosoftIconCelebration": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Icon Celebration"
+                }
+            },
+            "images": [
+                {
+                    "file": "2784x1800.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/Icon_Celebration.zip",
+                    "extract": "Icon_Celebration/Duo/microsoft_icons_celebration_Duo_2784x1800.jpg",
+                    "sha256": "d59620b77a1c0085dc382326e7dc748b53a959c40885e05cbff4755fe16e415b"
+                },
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/Icon_Celebration.zip",
+                    "extract": "Icon_Celebration/Desktop/microsoft_icons_celebration.jpg",
+                    "sha256": "bae39ee2deb078007d1f17c45ba4567118d2ee36c61aa0ffaac7e3e509bf8565"
+                }
+            ]
+        },
+        "MicrosoftNostalgicClippy": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Nostalgic — Clippy"
+                }
+            },
+            "images": [
+                {
+                    "file": "4089x2726.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/microsoft_nostalgic.zip",
+                    "extract": "Microsoft_Nostalic_Clippy_4k.jpg",
+                    "sha256": "85fb14dc24d9c0130bbec78d60840bc3b1654d1ac1fe9fab803947d06d9c65e7"
+                }
+            ]
+        },
+        "MicrosoftNostalgicPaint": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Nostalgic — Paint"
+                }
+            },
+            "images": [
+                {
+                    "file": "4089x2726.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/microsoft_nostalgic.zip",
+                    "extract": "Microsoft_Nostalic_MSPaint_4k.jpg",
+                    "sha256": "6a8989fab5c7c3999f108ef5586d5ab372634471b8a89ac612ab7e7558e2bbef"
+                }
+            ]
+        },
+        "MicrosoftNostalgicSolitaire": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Nostalgic — Solitaire"
+                }
+            },
+            "images": [
+                {
+                    "file": "4089x2726.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/microsoft_nostalgic.zip",
+                    "extract": "Microsoft_Nostalgic_Solitaire_4k.jpg",
+                    "sha256": "87eeb5044e8a7d9ea703e3f1f2750541d1ddb12f8ce3f503122ad0592c5b5f96"
+                }
+            ]
+        },
+        "MicrosoftNostalgicWindowsXPBliss": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Nostalgic — Bliss"
+                }
+            },
+            "images": [
+                {
+                    "file": "4089x2726.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/microsoft_nostalgic.zip",
+                    "extract": "Microsoft_Nostalgic_Windows_Wallpaper_4k.jpg",
+                    "sha256": "8f9a38bfc0f5670eb8d92e92539719c1086abee4313930f4ad1fd1e7ad6d305e"
+                }
+            ]
+        },
+        "MicrosoftOpalineBlue": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Opaline — Blue"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/12/Opaline.zip",
+                    "extract": "Opaline_blue_LM.jpg",
+                    "sha256": "009bbcc56c8ec369803c9de41d552454c2e8d848ff979da16f1bd0b58d842644"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/12/Opaline.zip",
+                    "extract": "Opaline_blue_DM.jpg",
+                    "sha256": "68d038b4f4b20ea1ad4222e49340ad40159bf31f206d57741eef662ef9b4f072"
+                }
+            ]
+        },
+        "MicrosoftOpalineGreen": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Opaline — Green"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/12/Opaline.zip",
+                    "extract": "Opaline_green_LM.jpg",
+                    "sha256": "630c6aa82e3ff8da8c9928a2bb9b0b1c6ef30d9c99623285d9d1e29ce174dc4c"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/12/Opaline.zip",
+                    "extract": "Opaline_green_DM.jpg",
+                    "sha256": "e21499f30ccc79706851696163636906beb978b4f4d912b81e2ad7950f1b8e8f"
+                }
+            ]
+        },
+        "MicrosoftOpalineOrange": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Opaline — Orange"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/12/Opaline.zip",
+                    "extract": "Opaline_orange_LM.jpg",
+                    "sha256": "673c624b5e52b5d825d71a408255b1a10f403089f8adbabae02b61be8b190cdd"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2160.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/12/Opaline.zip",
+                    "extract": "Opaline_orange_DM.jpg",
+                    "sha256": "9b368b8d034b89ced18c2d14c4d461a0ad3c3150a31058a38d8036d0aa799f59"
+                }
+            ]
+        },
+        "MicrosoftOpalinePurple": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Opaline — Purple"
+                }
+            },
+            "images": [
+                {
+                    "file": "5000x2813.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/12/Opaline.zip",
+                    "extract": "Purple Opaline_LM.jpg",
+                    "sha256": "696e9ae15a1cc358e462eba8045c1ca667a4551c8b710465aefde00d6cd52a12"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "5000x2813.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/12/Opaline.zip",
+                    "extract": "Purple Opaline_DM.jpg",
+                    "sha256": "792fdab300bdfe010d1923d5d7b5a63ab13dd2c0130cfc5f3e5d45e511865828"
+                }
+            ]
+        },
+        "MicrosoftOpalineYellow": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Opaline — Yellow"
+                }
+            },
+            "images": [
+                {
+                    "file": "5000x2813.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/12/Opaline.zip",
+                    "extract": "Yellow Opaline_LM.jpg",
+                    "sha256": "029ba1e3bb29880a832b2822113cb8a610a2f10a8c6bf77d916c265a5320c443"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "5000x2813.jpg",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/12/Opaline.zip",
+                    "extract": "Yellow Opaline_DM.jpg",
+                    "sha256": "6f1fbc74be11544901d5dfcf2f0d20bb2bedf0cf5f155986c98c330bcbd42962"
+                }
+            ]
+        },
+        "MicrosoftWindowsColorWavesBluePurple": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Color Waves — Blue Purple"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2400.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/windows-color-waves.zip",
+                    "extract": "03-Blue_Purple_LM-4K.png",
+                    "sha256": "9c94f17e1e8306aad5e33b1990ee04b9cf121b43be8f53872c920de6e8f4edd6"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2400.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/windows-color-waves.zip",
+                    "extract": "03-Blue_Purple_DM-4K.png",
+                    "sha256": "d7eb2a3f9b9f3dd213f3eb5970f9fc0af5734c2db2f21f3f270064079c30ad3f"
+                }
+            ]
+        },
+        "MicrosoftWindowsColorWavesGreenBlue": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Color Waves — Green Blue"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2400.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/windows-color-waves.zip",
+                    "extract": "02-Green_Blue_LM-4K.png",
+                    "sha256": "18e2263a9c41dad165be6fd23090853249fd9d9f59ca870ece57b0359d774428"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2400.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/windows-color-waves.zip",
+                    "extract": "02-Green_Blue_DM-4K.png",
+                    "sha256": "ee0b7443f404e4be662de4d2286fdd5145f13ba7086d384273ad191004c96129"
+                }
+            ]
+        },
+        "MicrosoftWindowsColorWavesOrange": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Color Waves — Orange"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2400.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/windows-color-waves.zip",
+                    "extract": "05-Orange_LM-4K.png",
+                    "sha256": "371bf5c156d28fd003f0236b4044f2fb1f10c90711fbd90a0b647eae687cd242"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2400.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/windows-color-waves.zip",
+                    "extract": "05-Orange_DM-4K.png",
+                    "sha256": "1f9f4a376706c2359f68485e5f324d534ab900a63479d7da52e86dbbaec3ac0c"
+                }
+            ]
+        },
+        "MicrosoftWindowsColorWavesPinkOrange": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Color Waves — Pink Orange"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2400.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/windows-color-waves.zip",
+                    "extract": "04-Pink_Orange_LM-4K.png",
+                    "sha256": "2ba4977f49aec191312e7389d70f6282a3c01ecb337abc46f20f2bc50970473a"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2400.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/windows-color-waves.zip",
+                    "extract": "04-Pink_Orange_DM-4K.png",
+                    "sha256": "4829cf04b4c177803e9f1dbd6ff15781af0040fb76f943f9a6f1a2811b322e29"
+                }
+            ]
+        },
+        "MicrosoftWindowsColorWavesPurple": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Color Waves — Purple"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2400.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/windows-color-waves.zip",
+                    "extract": "01-Purple_LM-4K.png",
+                    "sha256": "e12d77d6a8fbb1d49d38f8e22ffd6ce676f11d70be271398a8299a1d3aefe17d"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2400.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/windows-color-waves.zip",
+                    "extract": "01-Purple_DM-4K.png",
+                    "sha256": "b8cfa939e0e42b67b052eeac3b20ddd887c3b5826bb0740cf6e4d27f6fe5d6d0"
+                }
+            ]
+        },
+        "MicrosoftWindowsColorWavesYellow": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Color Waves — Yellow"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x2400.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/windows-color-waves.zip",
+                    "extract": "06-Yellow_LM-4K.png",
+                    "sha256": "546bf8824eb2ec6eca706372363e53a0a0ca07aeb2a41060d31ad4b99d5c98e1"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x2400.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/windows-color-waves.zip",
+                    "extract": "06-Yellow_DM-4K.png",
+                    "sha256": "6af59c8505d00a09a1779573d48d9dd3e384b253e1a359d9af426de1ad4fba7f"
+                }
+            ]
+        },
+        "MicrosoftWindowsInsiderAnniversary10": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Insider Program 10th Anniversary"
+                }
+            },
+            "images": [
+                {
+                    "file": "3840x1600.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/wip10year-all.zip",
+                    "extract": "WW_win95_v004_light_wide_post.png",
+                    "sha256": "c36705128198be6326081c105d058213d40d4c8db3e23ae05efe0dd3aa150b7c"
+                },
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/wip10year-all.zip",
+                    "extract": "WW_win95_v004_light_post.png",
+                    "sha256": "60022bba025d7cfa97c6b1f24f68c3b2f5adc028873ff073b5f4abd3bc8f261e"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "3840x1600.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/wip10year-all.zip",
+                    "extract": "WW_win95_v004_dark_wide_post.png",
+                    "sha256": "c5ddb077540799e02c713da30e025afda686b1e0b214e84b90c1c063d3cd65dd"
+                },
+                {
+                    "file": "3840x2160.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/08/wip10year-all.zip",
+                    "extract": "WW_win95_v004_dark_post.png",
+                    "sha256": "8f46cc74a27e69bee70565d80d239c7c588828557388974385e87cc3c2838944"
+                }
+            ]
+        },
+        "MicrosoftWindowsInsiderAnniversary11": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Insider Program 11th Anniversary"
+                }
+            },
+            "images": [
+                {
+                    "file": "2560x1707.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/10/WIP-11th-Anniversary-1.zip",
+                    "extract": "WIP Light.png",
+                    "sha256": "184e3e28710121d1cbcc180e6362bb803c6fd27fb1844c8d33d842d5e2616ce9"
+                },
+                {
+                    "file": "3840x3840.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/10/WIP-11th-Anniversary-1.zip",
+                    "extract": "WIP Light Full.png",
+                    "sha256": "c8933e18f2cf475ae3e750f8924e50984e63e59292ddbb398ac190134c3468bf"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "2560x1707.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/10/WIP-11th-Anniversary-1.zip",
+                    "extract": "WIP Dark.png",
+                    "sha256": "32dc0df40d72b67af9c40b6cc8585100cc74d0b500bedac243bff5f4ac4f8d59"
+                },
+                {
+                    "file": "3840x3840.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2025/10/WIP-11th-Anniversary-1.zip",
+                    "extract": "WIP Dark Full.png",
+                    "sha256": "d998234f172b992a451fdf10a8497b17fb25cd3ec4686e37ed7c061bdec89dad"
+                }
+            ]
+        },
+        "MicrosoftWindowsInsiderAnniversary12Blue": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Insider Program 12th Anniversary — Blue"
+                }
+            },
+            "images": [
+                {
+                    "file": "4000x4000.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2026/10/wip12-wallpaper.zip",
+                    "extract": "wip12-wallpaper/WP12-LM-blue.png",
+                    "sha256": "f7fe9f88f734629fc30e6b24abba22c9f6577f386e2c0346819b7562d52fe499"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "4000x4000.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2026/10/wip12-wallpaper.zip",
+                    "extract": "wip12-wallpaper/WP12-DM-blue.png",
+                    "sha256": "fb6a0453a45db57fd53997b0a00c704c9b62bde988cbc2721a2c7eead407110f"
+                }
+            ]
+        },
+        "MicrosoftWindowsInsiderAnniversary12Green": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Insider Program 12th Anniversary — Green"
+                }
+            },
+            "images": [
+                {
+                    "file": "4000x4000.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2026/10/wip12-wallpaper.zip",
+                    "extract": "wip12-wallpaper/WP12-LM-green.png",
+                    "sha256": "8311372f7ad638ff5b11788e444ec6f7b6782644a73d5d46e571da3012d8cca9"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "4000x4000.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2026/10/wip12-wallpaper.zip",
+                    "extract": "wip12-wallpaper/WP12-DM-green.png",
+                    "sha256": "4e919c7fc6519f88c7f959aa0c252a2d6ce931a27a0c98a71e2d09cbf5377e8a"
+                }
+            ]
+        },
+        "MicrosoftWindowsInsiderAnniversary12Monochrome": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Insider Program 12th Anniversary — Monochrome"
+                }
+            },
+            "images": [
+                {
+                    "file": "4000x4000.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2026/10/wip12-wallpaper.zip",
+                    "extract": "wip12-wallpaper/WP12-LM.png",
+                    "sha256": "99a58fe5cccd055826bf0e1033e059e87565c15192f927c020f686d2c700508b"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "4000x4000.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2026/10/wip12-wallpaper.zip",
+                    "extract": "wip12-wallpaper/WP12-DM.png",
+                    "sha256": "d1ef2c5ff42dd7d1a67177898b40826066b2d8f16f9a67e32ea75651fc5941b5"
+                }
+            ]
+        },
+        "MicrosoftWindowsInsiderAnniversary12Orange": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Insider Program 12th Anniversary — Orange"
+                }
+            },
+            "images": [
+                {
+                    "file": "4000x4000.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2026/10/wip12-wallpaper.zip",
+                    "extract": "wip12-wallpaper/WP12-LM-orange.png",
+                    "sha256": "004295c1fc0bc0d8ec585a0f106e268c9439705b7e66c1157ad0a97b95d0bcd7"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "4000x4000.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2026/10/wip12-wallpaper.zip",
+                    "extract": "wip12-wallpaper/WP12-DM-orange.png",
+                    "sha256": "ac8561e6b37413d83fb834b743bf2fa555c0b42a35717bb3bc09394814e9b7fd"
+                }
+            ]
+        },
+        "MicrosoftWindowsInsiderAnniversary12Purple": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Insider Program 12th Anniversary — Purple"
+                }
+            },
+            "images": [
+                {
+                    "file": "4000x4000.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2026/10/wip12-wallpaper.zip",
+                    "extract": "wip12-wallpaper/WP12-LM-purple.png",
+                    "sha256": "92f980d000a361880e034f7a3e5b3bd81d33bd3d515941b7080a810a8b1bc1f3"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "4000x4000.png",
+                    "url": "https://microsoft.design/wp-content/uploads/2026/10/wip12-wallpaper.zip",
+                    "extract": "wip12-wallpaper/WP12-DM-purple.png",
+                    "sha256": "23029b26f560118985235baf1343d16088f5c30751137c430ae76342f3e8e044"
+                }
+            ]
+        },
+        "MicrosoftWindowsInsiderAnniversary7": {
+            "metadata": {
+                "KPlugin": {
+                    "Name": "Windows Insider Program 7th Anniversary"
+                }
+            },
+            "images": [
+                {
+                    "file": "4092x2298.jpg",
+                    "url": "https://aka.ms/7thWallpaperL",
+                    "sha256": "4637b82e0e8a1c0369a81f56ea15d126301b3fc83d291d43df4e2db3e2f4ec86"
+                }
+            ],
+            "images_dark": [
+                {
+                    "file": "4092x2298.jpg",
+                    "url": "https://aka.ms/7thWallpaperD",
+                    "sha256": "84b0c76f5b812195709471a0aecaee472f0b8bc8f90e0bc119fddaa7941ea72b"
+                }
+            ]
+        }
+    }
+}
