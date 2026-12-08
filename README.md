@@ -3,15 +3,15 @@
 Installs the desktop wallpapers Microsoft publishes as native Plasma
 wallpapers, with their light and dark variants.
 
-Microsoft offers these wallpapers as free downloads, but their redistribution
-terms are unclear, and distributions' package repositories may not accept them.
-So instead of shipping the images, the script downloads them from Microsoft at
-install time and checks them against known checksums.
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="screenshots/cards-dark.webp">
   <img alt="Four of the wallpapers as Plasma's wallpaper settings show them" src="screenshots/cards-light.webp">
 </picture>
+
+Microsoft offers these wallpapers as free downloads, but their redistribution
+terms are unclear, and distributions' package repositories may not accept them.
+So instead of shipping the images, the script downloads them from Microsoft at
+install time and checks them against known checksums.
 
 ## Usage
 
@@ -21,23 +21,28 @@ Needs Python 3.10 or later; dark variants need Plasma 5.26 or later.
 git clone https://github.com/maxaltpro/microsoft-wallpapers-kde-plasma.git
 cd microsoft-wallpapers-kde-plasma
 
-./microsoft-wallpapers.py -i                    # install for the current user
-./microsoft-wallpapers.py -i opaline nostalgic  # install only these groups
-sudo ./microsoft-wallpapers.py -i -s            # install for all users
-./microsoft-wallpapers.py -r                    # remove
+./microsoft-wallpapers.py --install                    # install for the current user
+./microsoft-wallpapers.py --install opaline nostalgic  # install only these groups
+sudo ./microsoft-wallpapers.py --install --system      # install for all users
+
+./microsoft-wallpapers.py --remove                     # uninstall
+./microsoft-wallpapers.py --remove opaline             # uninstall only this group
+sudo ./microsoft-wallpapers.py --remove --system       # uninstall for all users
 ```
 
 The wallpapers then appear in Plasma's wallpaper settings. `--help` lists all
 options and groups.
 
-To let the package manager own the files instead, build one package per group
-and install them with the command the script prints:
+If you want your native package manager to manage the wallpapers, the script
+can build `.rpm` or `.deb` packages instead, one per group:
 
 ```sh
-./microsoft-wallpapers.py -p rpm                # or -p deb
+./microsoft-wallpapers.py --package rpm                # or --package deb
 ```
 
-This needs `rpmbuild` (package `rpm-build`) or `dpkg-deb`.
+Install them with the command the script prints, and uninstall them like any
+other package, e.g. `sudo dnf remove microsoft-wallpapers-opaline`. Building
+needs `rpmbuild` (package `rpm-build`) or `dpkg-deb`.
 
 ## License
 
