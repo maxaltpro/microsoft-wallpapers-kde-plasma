@@ -20,11 +20,11 @@ Manifest format (wallpapers.json, next to this script):
     "metadata"        metadata.json content common to every wallpaper.
     "sources"         Object mapping the file name of each download to its URL,
                       which must be HTTPS on a Microsoft domain.
-    "wallpapers"      Object keyed by wallpaper Id (also the directory name):
+    "wallpapers"      Object keyed by wallpaper Id (also the directory name and
+                      KPlugin.Id):
       "group"         Group of related wallpapers that can be installed on its
                       own: lowercase letters, digits and hyphens.
-      "metadata"      Wallpaper-specific metadata.json content, merged over the
-                      common one; KPlugin.Id is set from the key.
+      "name"          Name shown in Plasma's wallpaper settings (KPlugin.Name).
       "images"        Light (or only) variant, list of images:
         "file"        Name inside the package: WIDTHxHEIGHT.ext, which Plasma
                       uses to pick the best fit for the screen.
@@ -84,17 +84,6 @@ def unique_keys(pairs: list[tuple[str, object]]) -> dict:
     return result
 
 
-def merge(base: dict, override: dict) -> dict:
-    """Return base updated with override; nested objects are merged."""
-    result = dict(base)
-    for key, value in override.items():
-        if isinstance(value, dict) and isinstance(result.get(key), dict):
-            result[key] = merge(result[key], value)
-        else:
-            result[key] = value
-    return result
-
-
 def user_target() -> Path:
     data = os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share"
     return Path(data) / "wallpapers"
@@ -122,6 +111,8 @@ def check(manifest: dict) -> list[str]:
             problems.append(
                 f"{wallpaper_id}: 'group' is not lowercase letters, digits and hyphens"
             )
+        if not entry.get("name"):
+            problems.append(f"{wallpaper_id}: no name")
         if not entry.get("images"):
             problems.append(f"{wallpaper_id}: no images")
         for variant in VARIANTS:
@@ -195,9 +186,12 @@ def write_wallpaper(
     wallpaper_id: str, entry: dict, manifest: dict, downloads: Path, target: Path
 ):
     """Write one wallpaper package into target, replacing any previous copy."""
-    metadata = merge(manifest.get("metadata", {}), entry.get("metadata", {}))
-    metadata["KPlugin"] = {**metadata.get("KPlugin", {}), "Id": wallpaper_id}
-    metadata[MARKER] = manifest["version"]
+    common = manifest["metadata"]
+    metadata = {
+        **common,
+        "KPlugin": {**common["KPlugin"], "Id": wallpaper_id, "Name": entry["name"]},
+        MARKER: manifest["version"],
+    }
 
     # Build in a hidden folder and swap it in when complete, so a failure or an
     # interruption never leaves a half-written package or loses a previous one.

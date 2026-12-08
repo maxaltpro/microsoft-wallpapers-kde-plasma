@@ -30,11 +30,7 @@
     "wallpapers": {
         "Microsoft365Vision": {
             "group": "365-vision",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Microsoft 365 Vision"
-                }
-            },
+            "name": "Microsoft 365 Vision",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -47,11 +43,7 @@
         },
         "MicrosoftAbstractDreamscapes1": {
             "group": "abstract-dreamscapes",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Abstract Dreamscapes — 1"
-                }
-            },
+            "name": "Abstract Dreamscapes — 1",
             "images": [
                 {
                     "file": "3680x2160.png",
@@ -71,11 +63,7 @@
         },
         "MicrosoftAbstractDreamscapes2": {
             "group": "abstract-dreamscapes",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Abstract Dreamscapes — 2"
-                }
-            },
+            "name": "Abstract Dreamscapes — 2",
             "images": [
                 {
                     "file": "3680x2160.png",
@@ -95,11 +83,7 @@
         },
         "MicrosoftAbstractDreamscapes3": {
             "group": "abstract-dreamscapes",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Abstract Dreamscapes — 3"
-                }
-            },
+            "name": "Abstract Dreamscapes — 3",
             "images": [
                 {
                     "file": "3680x2160.png",
@@ -119,11 +103,7 @@
         },
         "MicrosoftAbstractDreamscapes4": {
             "group": "abstract-dreamscapes",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Abstract Dreamscapes — 4"
-                }
-            },
+            "name": "Abstract Dreamscapes — 4",
             "images": [
                 {
                     "file": "3680x2160.png",
@@ -143,11 +123,7 @@
         },
         "MicrosoftAbstractDreamscapes5": {
             "group": "abstract-dreamscapes",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Abstract Dreamscapes — 5"
-                }
-            },
+            "name": "Abstract Dreamscapes — 5",
             "images": [
                 {
                     "file": "3680x2160.png",
@@ -167,11 +143,7 @@
         },
         "MicrosoftAnniversary50Mahjong": {
             "group": "50th-anniversary",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Microsoft 50th Anniversary — Mahjong"
-                }
-            },
+            "name": "Microsoft 50th Anniversary — Mahjong",
             "images": [
                 {
                     "file": "3440x1400.jpg",
@@ -203,11 +175,7 @@
         },
         "MicrosoftAnniversary50Solitaire": {
             "group": "50th-anniversary",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Microsoft 50th Anniversary — Solitaire"
-                }
-            },
+            "name": "Microsoft 50th Anniversary — Solitaire",
             "images": [
                 {
                     "file": "3468x1440.jpg",
@@ -239,11 +207,7 @@
         },
         "MicrosoftAnniversary50Tulips": {
             "group": "50th-anniversary",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Microsoft 50th Anniversary — Tulips"
-                }
-            },
+            "name": "Microsoft 50th Anniversary — Tulips",
             "images": [
                 {
                     "file": "3468x1440.jpg",
@@ -275,11 +239,7 @@
         },
         "MicrosoftAnniversary50Windows": {
             "group": "50th-anniversary",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Microsoft 50th Anniversary — Windows"
-                }
-            },
+            "name": "Microsoft 50th Anniversary — Windows",
             "images": [
                 {
                     "file": "3440x1400.jpg",
@@ -311,11 +271,7 @@
         },
         "MicrosoftDesignToCode": {
             "group": "design-to-code",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Design to Code"
-                }
-            },
+            "name": "Design to Code",
             "images": [
                 {
                     "file": "3840x2860.png",
@@ -328,11 +284,7 @@
         },
         "MicrosoftFluentEmojiAnimals": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Animals"
-                }
-            },
+            "name": "Fluent Emoji — Animals",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -345,11 +297,7 @@
         },
         "MicrosoftFluentEmojiBlue": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Blue"
-                }
-            },
+            "name": "Fluent Emoji — Blue",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -362,11 +310,7 @@
         },
         "MicrosoftFluentEmojiBreakfast": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Breakfast"
-                }
-            },
+            "name": "Fluent Emoji — Breakfast",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -379,11 +323,7 @@
         },
         "MicrosoftFluentEmojiFace": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Face"
-                }
-            },
+            "name": "Fluent Emoji — Face",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -396,11 +336,7 @@
         },
         "MicrosoftFluentEmojiFood": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Food"
-                }
-            },
+            "name": "Fluent Emoji — Food",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -413,11 +349,7 @@
         },
         "MicrosoftFluentEmojiGreen": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Green"
-                }
-            },
+            "name": "Fluent Emoji — Green",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -430,11 +362,7 @@
         },
         "MicrosoftFluentEmojiHot": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Hot"
-                }
-            },
+            "name": "Fluent Emoji — Hot",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -447,11 +375,7 @@
         },
         "MicrosoftFluentEmojiInterface": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Interface"
-                }
-            },
+            "name": "Fluent Emoji — Interface",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -464,11 +388,7 @@
         },
         "MicrosoftFluentEmojiMechanic": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Mechanic"
-                }
-            },
+            "name": "Fluent Emoji — Mechanic",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -481,11 +401,7 @@
         },
         "MicrosoftFluentEmojiOcean": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Ocean"
-                }
-            },
+            "name": "Fluent Emoji — Ocean",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -498,11 +414,7 @@
         },
         "MicrosoftFluentEmojiRainbow": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Rainbow"
-                }
-            },
+            "name": "Fluent Emoji — Rainbow",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -515,11 +427,7 @@
         },
         "MicrosoftFluentEmojiRed": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Red"
-                }
-            },
+            "name": "Fluent Emoji — Red",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -532,11 +440,7 @@
         },
         "MicrosoftFluentEmojiSpace": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Space"
-                }
-            },
+            "name": "Fluent Emoji — Space",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -549,11 +453,7 @@
         },
         "MicrosoftFluentEmojiThumbsUp": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Thumbs Up"
-                }
-            },
+            "name": "Fluent Emoji — Thumbs Up",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -566,11 +466,7 @@
         },
         "MicrosoftFluentEmojiVehicles": {
             "group": "fluent-emoji",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluent Emoji — Vehicles"
-                }
-            },
+            "name": "Fluent Emoji — Vehicles",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -583,11 +479,7 @@
         },
         "MicrosoftFluidTextures1": {
             "group": "fluid-textures",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluid Textures — 1"
-                }
-            },
+            "name": "Fluid Textures — 1",
             "images": [
                 {
                     "file": "3840x2160.png",
@@ -607,11 +499,7 @@
         },
         "MicrosoftFluidTextures2": {
             "group": "fluid-textures",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluid Textures — 2"
-                }
-            },
+            "name": "Fluid Textures — 2",
             "images": [
                 {
                     "file": "3840x2160.png",
@@ -631,11 +519,7 @@
         },
         "MicrosoftFluidTextures3": {
             "group": "fluid-textures",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluid Textures — 3"
-                }
-            },
+            "name": "Fluid Textures — 3",
             "images": [
                 {
                     "file": "3840x2160.png",
@@ -655,11 +539,7 @@
         },
         "MicrosoftFluidTextures4": {
             "group": "fluid-textures",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluid Textures — 4"
-                }
-            },
+            "name": "Fluid Textures — 4",
             "images": [
                 {
                     "file": "3840x2160.png",
@@ -679,11 +559,7 @@
         },
         "MicrosoftFluidTextures5": {
             "group": "fluid-textures",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluid Textures — 5"
-                }
-            },
+            "name": "Fluid Textures — 5",
             "images": [
                 {
                     "file": "3840x2160.png",
@@ -703,11 +579,7 @@
         },
         "MicrosoftFluidTextures6": {
             "group": "fluid-textures",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluid Textures — 6"
-                }
-            },
+            "name": "Fluid Textures — 6",
             "images": [
                 {
                     "file": "3840x2160.png",
@@ -727,11 +599,7 @@
         },
         "MicrosoftFluidTextures7": {
             "group": "fluid-textures",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Fluid Textures — 7"
-                }
-            },
+            "name": "Fluid Textures — 7",
             "images": [
                 {
                     "file": "3840x2160.png",
@@ -751,11 +619,7 @@
         },
         "MicrosoftIconCelebration": {
             "group": "icon-celebration",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Icon Celebration"
-                }
-            },
+            "name": "Icon Celebration",
             "images": [
                 {
                     "file": "2784x1800.jpg",
@@ -774,11 +638,7 @@
         },
         "MicrosoftNostalgicClippy": {
             "group": "nostalgic",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Nostalgic — Clippy"
-                }
-            },
+            "name": "Nostalgic — Clippy",
             "images": [
                 {
                     "file": "4089x2726.jpg",
@@ -791,11 +651,7 @@
         },
         "MicrosoftNostalgicPaint": {
             "group": "nostalgic",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Nostalgic — Paint"
-                }
-            },
+            "name": "Nostalgic — Paint",
             "images": [
                 {
                     "file": "4089x2726.jpg",
@@ -808,11 +664,7 @@
         },
         "MicrosoftNostalgicSolitaire": {
             "group": "nostalgic",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Nostalgic — Solitaire"
-                }
-            },
+            "name": "Nostalgic — Solitaire",
             "images": [
                 {
                     "file": "4089x2726.jpg",
@@ -825,11 +677,7 @@
         },
         "MicrosoftNostalgicWindowsXPBliss": {
             "group": "nostalgic",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Nostalgic — Bliss"
-                }
-            },
+            "name": "Nostalgic — Bliss",
             "images": [
                 {
                     "file": "4089x2726.jpg",
@@ -842,11 +690,7 @@
         },
         "MicrosoftOpalineBlue": {
             "group": "opaline",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Opaline — Blue"
-                }
-            },
+            "name": "Opaline — Blue",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -866,11 +710,7 @@
         },
         "MicrosoftOpalineGreen": {
             "group": "opaline",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Opaline — Green"
-                }
-            },
+            "name": "Opaline — Green",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -890,11 +730,7 @@
         },
         "MicrosoftOpalineOrange": {
             "group": "opaline",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Opaline — Orange"
-                }
-            },
+            "name": "Opaline — Orange",
             "images": [
                 {
                     "file": "3840x2160.jpg",
@@ -914,11 +750,7 @@
         },
         "MicrosoftOpalinePurple": {
             "group": "opaline",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Opaline — Purple"
-                }
-            },
+            "name": "Opaline — Purple",
             "images": [
                 {
                     "file": "5000x2813.jpg",
@@ -938,11 +770,7 @@
         },
         "MicrosoftOpalineYellow": {
             "group": "opaline",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Opaline — Yellow"
-                }
-            },
+            "name": "Opaline — Yellow",
             "images": [
                 {
                     "file": "5000x2813.jpg",
@@ -962,11 +790,7 @@
         },
         "MicrosoftWindowsColorWavesBluePurple": {
             "group": "windows-color-waves",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Color Waves — Blue Purple"
-                }
-            },
+            "name": "Windows Color Waves — Blue Purple",
             "images": [
                 {
                     "file": "3840x2400.png",
@@ -986,11 +810,7 @@
         },
         "MicrosoftWindowsColorWavesGreenBlue": {
             "group": "windows-color-waves",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Color Waves — Green Blue"
-                }
-            },
+            "name": "Windows Color Waves — Green Blue",
             "images": [
                 {
                     "file": "3840x2400.png",
@@ -1010,11 +830,7 @@
         },
         "MicrosoftWindowsColorWavesOrange": {
             "group": "windows-color-waves",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Color Waves — Orange"
-                }
-            },
+            "name": "Windows Color Waves — Orange",
             "images": [
                 {
                     "file": "3840x2400.png",
@@ -1034,11 +850,7 @@
         },
         "MicrosoftWindowsColorWavesPinkOrange": {
             "group": "windows-color-waves",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Color Waves — Pink Orange"
-                }
-            },
+            "name": "Windows Color Waves — Pink Orange",
             "images": [
                 {
                     "file": "3840x2400.png",
@@ -1058,11 +870,7 @@
         },
         "MicrosoftWindowsColorWavesPurple": {
             "group": "windows-color-waves",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Color Waves — Purple"
-                }
-            },
+            "name": "Windows Color Waves — Purple",
             "images": [
                 {
                     "file": "3840x2400.png",
@@ -1082,11 +890,7 @@
         },
         "MicrosoftWindowsColorWavesYellow": {
             "group": "windows-color-waves",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Color Waves — Yellow"
-                }
-            },
+            "name": "Windows Color Waves — Yellow",
             "images": [
                 {
                     "file": "3840x2400.png",
@@ -1106,11 +910,7 @@
         },
         "MicrosoftWindowsInsiderAnniversary10": {
             "group": "windows-insider",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Insider Program 10th Anniversary"
-                }
-            },
+            "name": "Windows Insider Program 10th Anniversary",
             "images": [
                 {
                     "file": "3840x1600.png",
@@ -1142,11 +942,7 @@
         },
         "MicrosoftWindowsInsiderAnniversary11": {
             "group": "windows-insider",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Insider Program 11th Anniversary"
-                }
-            },
+            "name": "Windows Insider Program 11th Anniversary",
             "images": [
                 {
                     "file": "2560x1707.png",
@@ -1178,11 +974,7 @@
         },
         "MicrosoftWindowsInsiderAnniversary12Blue": {
             "group": "windows-insider",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Insider Program 12th Anniversary — Blue"
-                }
-            },
+            "name": "Windows Insider Program 12th Anniversary — Blue",
             "images": [
                 {
                     "file": "4000x4000.png",
@@ -1202,11 +994,7 @@
         },
         "MicrosoftWindowsInsiderAnniversary12Green": {
             "group": "windows-insider",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Insider Program 12th Anniversary — Green"
-                }
-            },
+            "name": "Windows Insider Program 12th Anniversary — Green",
             "images": [
                 {
                     "file": "4000x4000.png",
@@ -1226,11 +1014,7 @@
         },
         "MicrosoftWindowsInsiderAnniversary12Monochrome": {
             "group": "windows-insider",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Insider Program 12th Anniversary — Monochrome"
-                }
-            },
+            "name": "Windows Insider Program 12th Anniversary — Monochrome",
             "images": [
                 {
                     "file": "4000x4000.png",
@@ -1250,11 +1034,7 @@
         },
         "MicrosoftWindowsInsiderAnniversary12Orange": {
             "group": "windows-insider",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Insider Program 12th Anniversary — Orange"
-                }
-            },
+            "name": "Windows Insider Program 12th Anniversary — Orange",
             "images": [
                 {
                     "file": "4000x4000.png",
@@ -1274,11 +1054,7 @@
         },
         "MicrosoftWindowsInsiderAnniversary12Purple": {
             "group": "windows-insider",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Insider Program 12th Anniversary — Purple"
-                }
-            },
+            "name": "Windows Insider Program 12th Anniversary — Purple",
             "images": [
                 {
                     "file": "4000x4000.png",
@@ -1298,11 +1074,7 @@
         },
         "MicrosoftWindowsInsiderAnniversary7": {
             "group": "windows-insider",
-            "metadata": {
-                "KPlugin": {
-                    "Name": "Windows Insider Program 7th Anniversary"
-                }
-            },
+            "name": "Windows Insider Program 7th Anniversary",
             "images": [
                 {
                     "file": "4092x2298.jpg",
