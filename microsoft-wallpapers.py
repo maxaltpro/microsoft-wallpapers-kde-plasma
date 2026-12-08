@@ -24,8 +24,7 @@ Manifest format (wallpapers.json, next to this script):
       "images"        Light (or only) variant, list of images:
         "file"        Name inside the package: WIDTHxHEIGHT.ext, which Plasma
                       uses to pick the best fit for the screen.
-        "url"         Download URL, HTTPS on a Microsoft domain; wallpapers
-                      with an empty URL are skipped.
+        "url"         Download URL, HTTPS on a Microsoft domain.
         "extract"     Optional: path of the image inside a downloaded ZIP file.
         "sha256"      Checksum of the image itself (after extraction).
       "images_dark"   Dark variant, same format, optional.
@@ -99,13 +98,6 @@ def download_name(url: str) -> str:
     return urllib.parse.unquote(PurePosixPath(urllib.parse.urlsplit(url).path).name)
 
 
-def ready(entry: dict) -> bool:
-    """Whether every image of a wallpaper has a download URL."""
-    return all(
-        image.get("url") for variant in VARIANTS for image in entry.get(variant, [])
-    )
-
-
 def check(wallpapers: dict) -> list[str]:
     """Return the problems found in the given manifest entries."""
     problems = []
@@ -125,7 +117,7 @@ def check(wallpapers: dict) -> list[str]:
                 names.add(name)
                 if not SHA256.fullmatch(image.get("sha256", "")):
                     problems.append(f"{where}: 'sha256' is not 64 lowercase hex digits")
-                url = image["url"]
+                url = image.get("url", "")
                 parts = urllib.parse.urlsplit(url)
                 host = parts.hostname or ""
                 if parts.scheme != "https" or not any(
@@ -447,20 +439,12 @@ def main() -> int:
     if args.remove:
         return remove(target)
 
-    wallpapers = {
-        k: entry for k, entry in manifest["wallpapers"].items() if ready(entry)
-    }
+    wallpapers = manifest["wallpapers"]
     problems = check(wallpapers)
     if problems:
         for problem in problems:
             print(f"error: {problem}", file=sys.stderr)
         return 1
-    if not wallpapers:
-        print("error: no wallpaper has download URLs", file=sys.stderr)
-        return 1
-    skipped = len(manifest["wallpapers"]) - len(wallpapers)
-    if skipped:
-        print(f"Skipping {skipped} wallpapers that have no download URL yet")
 
     with contextlib.ExitStack() as stack:
         if args.downloads:
