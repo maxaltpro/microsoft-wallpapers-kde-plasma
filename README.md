@@ -5,7 +5,7 @@ wallpapers, with their light and dark variants.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="screenshots/cards-dark.webp">
-  <img alt="Four of the wallpapers as Plasma's wallpaper settings show them" src="screenshots/cards-light.webp">
+  <img alt="Twelve of the wallpapers as Plasma's wallpaper settings show them" src="screenshots/cards-light.webp">
 </picture>
 
 Microsoft offers these wallpapers as free downloads, but their redistribution
