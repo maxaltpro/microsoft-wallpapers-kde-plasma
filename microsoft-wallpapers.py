@@ -66,7 +66,7 @@ LICENSE = "Proprietary"
 MANIFEST = Path(__file__).with_name("wallpapers.json")
 SYSTEM_TARGET = Path("/usr/local/share/wallpapers")
 PACKAGE_TARGET = "usr/share/wallpapers"
-# Written into every metadata.json; --remove deletes only wallpapers that have it.
+# Written into every metadata.json; --uninstall deletes only wallpapers that have it.
 MARKER = "X-Microsoft-Wallpapers-Version"
 # Only official Microsoft sources; a domain also covers its subdomains.
 OFFICIAL_DOMAINS = ("microsoft.com", "microsoft.design", "aka.ms")
@@ -264,21 +264,21 @@ def install(wallpapers: dict, manifest: dict, downloads: Path, target: Path) -> 
     for wallpaper_id in installed(target):
         if wallpaper_id not in manifest["wallpapers"]:
             shutil.rmtree(target / wallpaper_id)
-            print(f"Removed {wallpaper_id}, which is no longer available")
+            print(f"Uninstalled {wallpaper_id}, which is no longer available")
     built = len(wallpapers) - failed
     print(f"{built} of {len(wallpapers)} wallpapers installed in {target}")
     return 1 if failed else 0
 
 
-def remove(target: Path, only: set[str] | None) -> int:
-    """Remove installed wallpapers: those in only, or all if it is None."""
+def uninstall(target: Path, only: set[str] | None) -> int:
+    """Uninstall installed wallpapers: those in only, or all if it is None."""
     wallpapers = [i for i in installed(target) if only is None or i in only]
     for wallpaper_id in wallpapers:
         shutil.rmtree(target / wallpaper_id)
     if wallpapers:
         with contextlib.suppress(OSError):
             target.rmdir()  # only if nothing else is left in it
-    print(f"{len(wallpapers)} wallpapers removed from {target}")
+    print(f"{len(wallpapers)} wallpapers uninstalled from {target}")
     return 0
 
 
@@ -418,7 +418,7 @@ def parse_args(by_group: dict[str, list[str]], version: str) -> argparse.Namespa
         "-i", "--install", action="store_true", help="install the wallpapers"
     )
     action.add_argument(
-        "-r", "--remove", action="store_true", help="remove installed wallpapers"
+        "-u", "--uninstall", action="store_true", help="uninstall the wallpapers"
     )
     action.add_argument(
         "-p",
@@ -432,7 +432,7 @@ def parse_args(by_group: dict[str, list[str]], version: str) -> argparse.Namespa
         "-s",
         "--system",
         action="store_true",
-        help="with -i or -r: all users (/usr/local/share/wallpapers) instead of"
+        help="with -i or -u: all users (/usr/local/share/wallpapers) instead of"
         " the current user (~/.local/share/wallpapers); needs root",
     )
     options.add_argument(
@@ -456,8 +456,8 @@ def parse_args(by_group: dict[str, list[str]], version: str) -> argparse.Namespa
         parser.error(
             "--system does not apply to --package: packages install for all users"
         )
-    if args.remove and args.downloads:
-        parser.error("--downloads does not apply to --remove")
+    if args.uninstall and args.downloads:
+        parser.error("--downloads does not apply to --uninstall")
     unknown = sorted(set(args.groups) - by_group.keys())
     if unknown:
         parser.error(f"unknown group: {', '.join(unknown)}; see --help for the list")
@@ -495,8 +495,8 @@ def main() -> int:
         i: manifest["wallpapers"][i] for ids in selection.values() for i in ids
     }
     target = SYSTEM_TARGET if args.system else user_target()
-    if args.remove:
-        return remove(target, set(wallpapers) if args.groups else None)
+    if args.uninstall:
+        return uninstall(target, set(wallpapers) if args.groups else None)
 
     with tempfile.TemporaryDirectory() as temporary:
         downloads = args.downloads or Path(temporary)

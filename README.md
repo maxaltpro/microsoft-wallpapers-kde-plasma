@@ -25,9 +25,9 @@ cd microsoft-wallpapers-kde-plasma
 ./microsoft-wallpapers.py --install opaline nostalgic  # install only these groups
 sudo ./microsoft-wallpapers.py --install --system      # install for all users
 
-./microsoft-wallpapers.py --remove                     # uninstall
-./microsoft-wallpapers.py --remove opaline             # uninstall only this group
-sudo ./microsoft-wallpapers.py --remove --system       # uninstall for all users
+./microsoft-wallpapers.py --uninstall                  # uninstall
+./microsoft-wallpapers.py --uninstall opaline          # uninstall only this group
+sudo ./microsoft-wallpapers.py --uninstall --system    # uninstall for all users
 ```
 
 The wallpapers then appear in Plasma's wallpaper settings. `--help` lists all
