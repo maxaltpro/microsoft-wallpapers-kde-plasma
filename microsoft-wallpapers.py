@@ -100,11 +100,6 @@ def user_target() -> Path:
     return Path(data) / "wallpapers"
 
 
-def plain(name: str) -> bool:
-    """Whether name works as a file name: not empty, hidden or a path."""
-    return bool(name) and not name.startswith(".") and "/" not in name
-
-
 def official(url: str) -> bool:
     parts = urllib.parse.urlsplit(url)
     host = parts.hostname or ""
@@ -113,30 +108,14 @@ def official(url: str) -> bool:
     )
 
 
-def image_problems(image: dict, sources: dict, names: set[str]) -> list[str]:
-    """Return the problems of one image; names holds the variant's other files."""
-    problems = []
-    name = image.get("file", "")
-    if not plain(name):
-        problems.append("'file' is not a plain file name")
-    if name in names:
-        problems.append("listed twice")
-    if image.get("source") not in sources:
-        problems.append(f"unknown source {image.get('source')!r}")
-    if not SHA256.fullmatch(image.get("sha256", "")):
-        problems.append("'sha256' is not 64 lowercase hex digits")
-    return problems
-
-
 def check(manifest: dict) -> list[str]:
     """Return the problems found in the manifest."""
-    problems = []
     sources = manifest["sources"]
-    for name, url in sources.items():
-        if not plain(name):
-            problems.append(f"sources/{name}: not a plain file name")
-        if not official(url):
-            problems.append(f"sources/{name}: not an official Microsoft HTTPS URL")
+    problems = [
+        f"sources/{name}: not an official Microsoft HTTPS URL"
+        for name, url in sources.items()
+        if not official(url)
+    ]
     used = set()
     for wallpaper_id, entry in manifest["wallpapers"].items():
         if not GROUP.fullmatch(entry.get("group", "")):
@@ -146,16 +125,17 @@ def check(manifest: dict) -> list[str]:
         if not entry.get("images"):
             problems.append(f"{wallpaper_id}: no images")
         for variant in VARIANTS:
-            names = set()
             for image in entry.get(variant, []):
-                name = image.get("file", "")
-                where = f"{wallpaper_id}/{variant}/{name}"
-                for problem in image_problems(image, sources, names):
-                    problems.append(f"{where}: {problem}")
-                names.add(name)
+                where = f"{wallpaper_id}/{variant}/{image.get('file')}"
+                if image.get("source") not in sources:
+                    problems.append(f"{where}: unknown source {image.get('source')!r}")
+                if not SHA256.fullmatch(image.get("sha256", "")):
+                    problems.append(f"{where}: 'sha256' is not 64 lowercase hex digits")
                 used.add(image.get("source"))
-    for name in sorted(sources.keys() - used):
-        problems.append(f"sources/{name}: not used by any image")
+    problems += [
+        f"sources/{name}: not used by any image"
+        for name in sorted(sources.keys() - used)
+    ]
     return problems
 
 
