@@ -383,8 +383,7 @@ def package(fmt: str, selection: dict, manifest: dict, downloads: Path) -> int:
     return 1 if failed else 0
 
 
-def parse_args(manifest: dict) -> argparse.Namespace:
-    by_group = groups(manifest["wallpapers"])
+def parse_args(by_group: dict[str, list[str]], version: str) -> argparse.Namespace:
     width = max(map(len, by_group))
     epilog = "groups (number of wallpapers):\n" + "\n".join(
         f"  {group:<{width}}  {len(ids)}" for group, ids in by_group.items()
@@ -436,7 +435,7 @@ def parse_args(manifest: dict) -> argparse.Namespace:
         "-V",
         "--version",
         action="version",
-        version=f"{NAME} {manifest['version']}",
+        version=f"{NAME} {version}",
         help="show the version and exit",
     )
     args = parser.parse_args()
@@ -473,12 +472,12 @@ def main() -> int:
         for problem in problems:
             print(f"error: {problem}", file=sys.stderr)
         return 1
-    args = parse_args(manifest)
+    by_group = groups(manifest["wallpapers"])
+    args = parse_args(by_group, manifest["version"])
     # Some servers (microsoft.design) refuse Python's default user agent.
     opener = urllib.request.build_opener()
     opener.addheaders = [("User-Agent", f"{NAME}/{manifest['version']}")]
     urllib.request.install_opener(opener)
-    by_group = groups(manifest["wallpapers"])
     selection = {group: by_group[group] for group in args.groups or by_group}
     wallpapers = {
         i: manifest["wallpapers"][i] for ids in selection.values() for i in ids
