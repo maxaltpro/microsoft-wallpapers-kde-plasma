@@ -195,31 +195,31 @@ def write_wallpaper(
 ):
     """Write one wallpaper package into target, replacing any previous copy."""
     user_agent = f"{NAME}/{manifest['version']}"
-    # Fetch everything first, so a failed download leaves a previous copy intact.
-    contents = {
-        variant: [
-            (
-                image["file"],
-                image_data(image, manifest["sources"], downloads, user_agent),
-            )
-            for image in entry.get(variant, [])
-        ]
-        for variant in VARIANTS
-    }
     metadata = merge(manifest.get("metadata", {}), entry.get("metadata", {}))
     metadata["KPlugin"] = {**metadata.get("KPlugin", {}), "Id": wallpaper_id}
     metadata[MARKER] = manifest["version"]
 
+    # Build in a hidden folder and swap it in when complete, so a failure or an
+    # interruption never leaves a half-written package or loses a previous one.
     folder = target / wallpaper_id
-    if folder.exists():
-        shutil.rmtree(folder)
-    for variant, images in contents.items():
-        for name, data in images:
-            path = folder / "contents" / variant / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(data)
-    text = json.dumps(metadata, indent=4, sort_keys=True, ensure_ascii=False) + "\n"
-    (folder / "metadata.json").write_text(text, encoding="utf-8")
+    partial = target / f".{wallpaper_id}.partial"
+    shutil.rmtree(partial, ignore_errors=True)
+    try:
+        for variant in VARIANTS:
+            for image in entry.get(variant, []):
+                path = partial / "contents" / variant / image["file"]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(
+                    image_data(image, manifest["sources"], downloads, user_agent)
+                )
+        text = json.dumps(metadata, indent=4, sort_keys=True, ensure_ascii=False)
+        (partial / "metadata.json").write_text(text + "\n", encoding="utf-8")
+        if folder.exists():
+            shutil.rmtree(folder)
+        partial.rename(folder)
+    except BaseException:
+        shutil.rmtree(partial, ignore_errors=True)
+        raise
 
 
 def write_all(
