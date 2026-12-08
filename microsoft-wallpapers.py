@@ -18,14 +18,17 @@ Manifest format (wallpapers.json, next to this script):
 
     "version"         Release version, also used for built packages.
     "metadata"        metadata.json content common to every wallpaper.
+    "sources"         Object mapping the file name of each download to its URL,
+                      which must be HTTPS on a Microsoft domain.
     "wallpapers"      Object keyed by wallpaper Id (also the directory name):
       "metadata"      Wallpaper-specific metadata.json content, merged over the
                       common one; KPlugin.Id is set from the key.
       "images"        Light (or only) variant, list of images:
         "file"        Name inside the package: WIDTHxHEIGHT.ext, which Plasma
                       uses to pick the best fit for the screen.
-        "url"         Download URL, HTTPS on a Microsoft domain.
-        "extract"     Optional: path of the image inside a downloaded ZIP file.
+        "source"      Key of the download the image comes from.
+        "extract"     Optional: path of the image inside that download, a ZIP
+                      file.
         "sha256"      Checksum of the image itself (after extraction).
       "images_dark"   Dark variant, same format, optional.
 """
@@ -43,7 +46,7 @@ import tempfile
 import urllib.parse
 import urllib.request
 import zipfile
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 
 NAME = "microsoft-wallpapers"
 SUMMARY = "Microsoft wallpapers for KDE Plasma"
@@ -94,15 +97,30 @@ def user_target() -> Path:
     return Path(data) / "wallpapers"
 
 
-def download_name(url: str) -> str:
-    return urllib.parse.unquote(PurePosixPath(urllib.parse.urlsplit(url).path).name)
+def plain(name: str) -> bool:
+    """Whether name works as a file name: not empty, hidden or a path."""
+    return bool(name) and not name.startswith(".") and "/" not in name
 
 
-def check(wallpapers: dict) -> list[str]:
-    """Return the problems found in the given manifest entries."""
+def official(url: str) -> bool:
+    parts = urllib.parse.urlsplit(url)
+    host = parts.hostname or ""
+    return parts.scheme == "https" and any(
+        host == domain or host.endswith(f".{domain}") for domain in OFFICIAL_DOMAINS
+    )
+
+
+def check(manifest: dict) -> list[str]:
+    """Return the problems found in the manifest."""
     problems = []
-    sources = {}
-    for wallpaper_id, entry in wallpapers.items():
+    sources = manifest["sources"]
+    for name, url in sources.items():
+        if not plain(name):
+            problems.append(f"sources/{name}: not a plain file name")
+        if not official(url):
+            problems.append(f"sources/{name}: not an official Microsoft HTTPS URL")
+    used = set()
+    for wallpaper_id, entry in manifest["wallpapers"].items():
         if not entry.get("images"):
             problems.append(f"{wallpaper_id}: no images")
         for variant in VARIANTS:
@@ -110,35 +128,25 @@ def check(wallpapers: dict) -> list[str]:
             for image in entry.get(variant, []):
                 name = image.get("file", "")
                 where = f"{wallpaper_id}/{variant}/{name}"
-                if not name or name.startswith(".") or "/" in name:
+                if not plain(name):
                     problems.append(f"{where}: 'file' is not a plain file name")
                 if name in names:
                     problems.append(f"{where}: listed twice")
                 names.add(name)
+                source = image.get("source")
+                if source not in sources:
+                    problems.append(f"{where}: unknown source {source!r}")
+                used.add(source)
                 if not SHA256.fullmatch(image.get("sha256", "")):
                     problems.append(f"{where}: 'sha256' is not 64 lowercase hex digits")
-                url = image.get("url", "")
-                parts = urllib.parse.urlsplit(url)
-                host = parts.hostname or ""
-                if parts.scheme != "https" or not any(
-                    host == domain or host.endswith(f".{domain}")
-                    for domain in OFFICIAL_DOMAINS
-                ):
-                    problems.append(f"{where}: not an official Microsoft HTTPS URL")
-                download = download_name(url)
-                if not download:
-                    problems.append(f"{where}: URL path has no file name")
-                elif sources.setdefault(download, url) != url:
-                    problems.append(
-                        f"{where}: URL file name {download!r} is also used by"
-                        f" {sources[download]}"
-                    )
+    for name in sorted(sources.keys() - used):
+        problems.append(f"sources/{name}: not used by any image")
     return problems
 
 
-def fetch(url: str, downloads: Path, user_agent: str) -> Path:
-    """Return the downloaded file for url, downloading it if needed."""
-    path = downloads / download_name(url)
+def fetch(name: str, url: str, downloads: Path, user_agent: str) -> Path:
+    """Return the file downloaded from url as name, downloading it if needed."""
+    path = downloads / name
     if path.exists():
         return path
     print(f"Downloading {url}")
@@ -159,9 +167,10 @@ def fetch(url: str, downloads: Path, user_agent: str) -> Path:
     return path
 
 
-def image_data(image: dict, downloads: Path, user_agent: str) -> bytes:
+def image_data(image: dict, sources: dict, downloads: Path, user_agent: str) -> bytes:
     """Return the verified content of a manifest image."""
-    path = fetch(image["url"], downloads, user_agent)
+    source = image["source"]
+    path = fetch(source, sources[source], downloads, user_agent)
     if "extract" in image:
         try:
             with zipfile.ZipFile(path) as archive:
@@ -189,7 +198,10 @@ def write_wallpaper(
     # Fetch everything first, so a failed download leaves a previous copy intact.
     contents = {
         variant: [
-            (image["file"], image_data(image, downloads, user_agent))
+            (
+                image["file"],
+                image_data(image, manifest["sources"], downloads, user_agent),
+            )
             for image in entry.get(variant, [])
         ]
         for variant in VARIANTS
@@ -440,7 +452,7 @@ def main() -> int:
         return remove(target)
 
     wallpapers = manifest["wallpapers"]
-    problems = check(wallpapers)
+    problems = check(manifest)
     if problems:
         for problem in problems:
             print(f"error: {problem}", file=sys.stderr)
