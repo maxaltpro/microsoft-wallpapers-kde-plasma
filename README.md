@@ -15,7 +15,10 @@ install time and checks them against known checksums.
 
 ## Usage
 
-Needs Python 3.10 or later; dark variants need Plasma 5.26 or later.
+The script uses only Python's standard library, so there are no pip modules or
+other dependencies to install. It needs Python 3.10 or later, network access to
+download the wallpapers, and `wallpapers.json` from this repository next to it.
+Dark variants need Plasma 5.26 or later.
 
 ```sh
 git clone https://github.com/maxaltpro/microsoft-wallpapers-kde-plasma.git
