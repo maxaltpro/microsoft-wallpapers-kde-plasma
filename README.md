@@ -1,9 +1,12 @@
 # Microsoft wallpapers for KDE Plasma
 
 Installs the desktop wallpapers Microsoft publishes as native Plasma
-wallpapers, with their light and dark variants. The wallpapers are downloaded
-from Microsoft's servers at install time and checked against known checksums;
-they are not part of this repository.
+wallpapers, with their light and dark variants.
+
+Microsoft offers these wallpapers as free downloads, but their redistribution
+terms are unclear, and distributions' package repositories may not accept them.
+So instead of shipping the images, the script downloads them from Microsoft at
+install time and checks them against known checksums.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="screenshots/cards-dark.webp">

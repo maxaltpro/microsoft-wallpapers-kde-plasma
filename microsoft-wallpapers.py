@@ -6,7 +6,12 @@
 Downloads the wallpapers listed in wallpapers.json from Microsoft's servers,
 verifies their SHA-256 checksums and installs them as Plasma wallpaper
 packages, either directly or through locally built deb or rpm packages (one
-per group), so that the images never have to be redistributed.
+per group).
+
+Microsoft offers these wallpapers as free downloads, but their redistribution
+terms are unclear, and distributions' package repositories may not accept them.
+Hence a script that fetches them from Microsoft on each user's machine, rather
+than a repository of the images.
 
 Each wallpaper package is a directory:
 
