@@ -228,19 +228,15 @@ def write_wallpaper(
         raise
 
 
-def write_all(
-    wallpapers: dict, manifest: dict, downloads: Path, target: Path, verb: str
-) -> list[str]:
-    """Write the wallpapers into target and return the Ids that failed."""
-    failed = []
+def write_all(wallpapers: dict, manifest: dict, downloads: Path, target: Path) -> int:
+    """Write the wallpapers into target and return how many failed."""
+    failed = 0
     for wallpaper_id, entry in wallpapers.items():
         try:
             write_wallpaper(wallpaper_id, entry, manifest, downloads, target)
         except (OSError, BuildError) as error:
             print(f"error: {wallpaper_id}: {error}", file=sys.stderr)
-            failed.append(wallpaper_id)
-        else:
-            print(f"{verb} {wallpaper_id}")
+            failed += 1
     return failed
 
 
@@ -258,13 +254,13 @@ def installed(target: Path) -> list[str]:
 
 def install(wallpapers: dict, manifest: dict, downloads: Path, target: Path) -> int:
     target.mkdir(parents=True, exist_ok=True)
-    failed = write_all(wallpapers, manifest, downloads, target, "Installed")
+    failed = write_all(wallpapers, manifest, downloads, target)
     # Wallpapers that an earlier version installed but the manifest dropped.
     for wallpaper_id in installed(target):
         if wallpaper_id not in manifest["wallpapers"]:
             shutil.rmtree(target / wallpaper_id)
-            print(f"Removed {wallpaper_id}")
-    built = len(wallpapers) - len(failed)
+            print(f"Removed {wallpaper_id}, which is no longer available")
+    built = len(wallpapers) - failed
     print(f"{built} of {len(wallpapers)} wallpapers installed in {target}")
     return 1 if failed else 0
 
@@ -274,7 +270,6 @@ def remove(target: Path, only: set[str] | None) -> int:
     wallpapers = [i for i in installed(target) if only is None or i in only]
     for wallpaper_id in wallpapers:
         shutil.rmtree(target / wallpaper_id)
-        print(f"Removed {wallpaper_id}")
     if wallpapers:
         with contextlib.suppress(OSError):
             target.rmdir()  # only if nothing else is left in it
@@ -363,7 +358,7 @@ def package(fmt: str, selection: dict, manifest: dict, downloads: Path) -> int:
         print(f"error: {tool} not found; install {provider} first", file=sys.stderr)
         return 1
     version = manifest["version"]
-    built, failed = [], []
+    built = []
     for group, ids in selection.items():
         name, summary = f"{NAME}-{group}", f"{SUMMARY} ({group})"
         wallpapers = {i: manifest["wallpapers"][i] for i in ids}
@@ -371,11 +366,10 @@ def package(fmt: str, selection: dict, manifest: dict, downloads: Path) -> int:
             root = Path(work) / "root"
             target = root / PACKAGE_TARGET
             target.mkdir(parents=True)
-            if write_all(wallpapers, manifest, downloads, target, "Added"):
+            if write_all(wallpapers, manifest, downloads, target):
                 print(
                     f"error: {name}: not built, some wallpapers failed", file=sys.stderr
                 )
-                failed.append(name)
                 continue
             try:
                 if fmt == "deb":
@@ -387,14 +381,13 @@ def package(fmt: str, selection: dict, manifest: dict, downloads: Path) -> int:
                     f"error: {name}: {tool} failed with exit status {error.returncode}",
                     file=sys.stderr,
                 )
-                failed.append(name)
                 continue
-        print(f"Built {path}")
         built.append(path)
+    print(f"{len(built)} of {len(selection)} packages built in {Path.cwd()}")
     if built:
         files = " ".join(f"./{path.name}" for path in built)
         print(f"Install with: sudo {installer} install {files}")
-    return 1 if failed else 0
+    return 0 if len(built) == len(selection) else 1
 
 
 def parse_args(by_group: dict[str, list[str]], version: str) -> argparse.Namespace:
