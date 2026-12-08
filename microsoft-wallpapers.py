@@ -144,18 +144,16 @@ def check(manifest: dict) -> list[str]:
     return problems
 
 
-def fetch(name: str, url: str, downloads: Path, user_agent: str) -> Path:
+def fetch(name: str, url: str, downloads: Path) -> Path:
     """Return the file downloaded from url as name, downloading it if needed."""
     path = downloads / name
     if path.exists():
         return path
     print(f"Downloading {url}")
     partial = path.with_name(path.name + ".part")
-    # Some servers (microsoft.design) refuse Python's default user agent.
-    request = urllib.request.Request(url, headers={"User-Agent": user_agent})
     try:
         with (
-            urllib.request.urlopen(request, timeout=60) as response,
+            urllib.request.urlopen(url, timeout=60) as response,
             partial.open("wb") as file,
         ):
             shutil.copyfileobj(response, file)
@@ -167,10 +165,10 @@ def fetch(name: str, url: str, downloads: Path, user_agent: str) -> Path:
     return path
 
 
-def image_data(image: dict, sources: dict, downloads: Path, user_agent: str) -> bytes:
+def image_data(image: dict, sources: dict, downloads: Path) -> bytes:
     """Return the verified content of a manifest image."""
     source = image["source"]
-    path = fetch(source, sources[source], downloads, user_agent)
+    path = fetch(source, sources[source], downloads)
     if "extract" in image:
         try:
             with zipfile.ZipFile(path) as archive:
@@ -194,7 +192,6 @@ def write_wallpaper(
     wallpaper_id: str, entry: dict, manifest: dict, downloads: Path, target: Path
 ):
     """Write one wallpaper package into target, replacing any previous copy."""
-    user_agent = f"{NAME}/{manifest['version']}"
     metadata = merge(manifest.get("metadata", {}), entry.get("metadata", {}))
     metadata["KPlugin"] = {**metadata.get("KPlugin", {}), "Id": wallpaper_id}
     metadata[MARKER] = manifest["version"]
@@ -209,9 +206,7 @@ def write_wallpaper(
             for image in entry.get(variant, []):
                 path = partial / "contents" / variant / image["file"]
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(
-                    image_data(image, manifest["sources"], downloads, user_agent)
-                )
+                path.write_bytes(image_data(image, manifest["sources"], downloads))
         text = json.dumps(metadata, indent=4, sort_keys=True, ensure_ascii=False)
         (partial / "metadata.json").write_text(text + "\n", encoding="utf-8")
         if folder.exists():
@@ -447,6 +442,10 @@ def main() -> int:
         print(f"error: {MANIFEST}: {error}", file=sys.stderr)
         return 1
     args = parse_args(manifest["version"])
+    # Some servers (microsoft.design) refuse Python's default user agent.
+    opener = urllib.request.build_opener()
+    opener.addheaders = [("User-Agent", f"{NAME}/{manifest['version']}")]
+    urllib.request.install_opener(opener)
     target = SYSTEM_TARGET if args.system else user_target()
     if args.remove:
         return remove(target)
