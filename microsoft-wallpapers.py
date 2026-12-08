@@ -457,12 +457,9 @@ def main() -> int:
             print(f"error: {problem}", file=sys.stderr)
         return 1
 
-    with contextlib.ExitStack() as stack:
-        if args.downloads:
-            args.downloads.mkdir(parents=True, exist_ok=True)
-            downloads = args.downloads
-        else:
-            downloads = Path(stack.enter_context(tempfile.TemporaryDirectory()))
+    with tempfile.TemporaryDirectory() as temporary:
+        downloads = args.downloads or Path(temporary)
+        downloads.mkdir(parents=True, exist_ok=True)
         if args.package:
             return package(args.package, wallpapers, manifest, downloads)
         return install(wallpapers, manifest, downloads, target)
