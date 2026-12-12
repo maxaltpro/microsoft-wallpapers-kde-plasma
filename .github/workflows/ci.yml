@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
+# SPDX-License-Identifier: CC0-1.0
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  formatting:
+    name: Formatting
+    runs-on: ubuntu-latest
+    container: python:3.15.3
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: pip install --requirement requirements-dev.txt
+      - run: ruff format --check
+
+  linting:
+    name: Linting
+    runs-on: ubuntu-latest
+    container: python:3.15.3
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: pip install --requirement requirements-dev.txt
+      - run: ruff check
+      - run: mypy
+
+  licensing:
+    name: Licensing
+    runs-on: ubuntu-latest
+    container: python:3.15.3
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: pip install --requirement requirements-dev.txt
+      - run: reuse lint

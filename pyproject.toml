@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
+# SPDX-License-Identifier: CC0-1.0
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I", "SIM", "PL"]
+# Numbers such as a timeout or a file mode are clear where they are used.
+ignore = ["PLR2004"]
+
+[tool.mypy]
+files = ["microsoft-wallpapers.py"]
+python_version = "3.10"
+disallow_untyped_defs = true
