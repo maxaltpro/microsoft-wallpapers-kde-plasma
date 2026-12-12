@@ -44,7 +44,7 @@ XDG_DATA_HOME=/tmp/wallpapers-test ./microsoft-wallpapers.py --uninstall
 - Comments are line comments in full English sentences with American spelling. They explain why, not what. No docstrings.
 - Every file states its copyright and license in SPDX lines, or in `REUSE.toml` if it cannot hold comments. The project is MIT-licensed; tooling files are CC0-1.0.
 - Commit messages follow Conventional Commits, one logical change per commit.
-- The version in `wallpapers.json` follows Semantic Versioning. Before 1.0, breaking changes and new features bump the minor version, fixes the patch version.
+- The version in `wallpapers.json` follows Semantic Versioning. Breaking changes bump the major version, new features the minor version, fixes the patch version.
 - No emoji.
 - Update this file when a change makes it outdated.
 
