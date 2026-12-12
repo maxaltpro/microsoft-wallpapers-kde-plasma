@@ -1,44 +1,44 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
 # SPDX-License-Identifier: MIT
-"""Install Microsoft wallpapers on KDE Plasma.
 
-Downloads the wallpapers listed in wallpapers.json from Microsoft's servers,
-verifies their SHA-256 checksums and installs them as Plasma wallpaper
-packages, either directly or through locally built deb or rpm packages (one
-per group).
-
-Microsoft offers these wallpapers as free downloads, but their redistribution
-terms are unclear, and distributions' package repositories may not accept them.
-Hence a script that fetches them from Microsoft on each user's machine, rather
-than a repository of the images.
-
-Each wallpaper package is a directory:
-
-    <Id>/metadata.json
-    <Id>/contents/images/<file>        light (or only) variant
-    <Id>/contents/images_dark/<file>   dark variant, optional
-
-Manifest format (wallpapers.json, next to this script):
-
-    "version"         Release version, also used for built packages.
-    "metadata"        metadata.json content common to every wallpaper.
-    "sources"         Object mapping the file name of each download to its URL,
-                      which must be HTTPS on a Microsoft domain.
-    "wallpapers"      Object keyed by wallpaper Id (also the directory name and
-                      KPlugin.Id):
-      "group"         Group of related wallpapers that can be installed on its
-                      own: lowercase letters, digits and hyphens.
-      "name"          Name shown in Plasma's wallpaper settings (KPlugin.Name).
-      "images"        Light (or only) variant, list of images:
-        "file"        Name inside the package: WIDTHxHEIGHT.ext, which Plasma
-                      uses to pick the best fit for the screen.
-        "source"      Key of the download the image comes from.
-        "extract"     Optional: path of the image inside that download, a ZIP
-                      file.
-        "sha256"      Checksum of the image itself (after extraction).
-      "images_dark"   Dark variant, same format, optional.
-"""
+# Installs Microsoft wallpapers on KDE Plasma.
+#
+# Downloads the wallpapers listed in wallpapers.json from Microsoft's servers,
+# verifies their SHA-256 checksums and installs them as Plasma wallpaper
+# packages, either directly or through locally built deb or rpm packages (one
+# per group).
+#
+# Microsoft offers these wallpapers as free downloads, but their redistribution
+# terms are unclear, and distributions' package repositories may not accept them.
+# Hence a script that fetches them from Microsoft on each user's machine, rather
+# than a repository of the images.
+#
+# Each wallpaper package is a directory:
+#
+#     <Id>/metadata.json
+#     <Id>/contents/images/<file>        light (or only) variant
+#     <Id>/contents/images_dark/<file>   dark variant, optional
+#
+# Manifest format (wallpapers.json, next to this script):
+#
+#     "version"         Release version, also used for built packages.
+#     "metadata"        metadata.json content common to every wallpaper.
+#     "sources"         Object mapping the file name of each download to its URL,
+#                       which must be HTTPS on a Microsoft domain.
+#     "wallpapers"      Object keyed by wallpaper Id (also the directory name and
+#                       KPlugin.Id):
+#       "group"         Group of related wallpapers that can be installed on its
+#                       own: lowercase letters, digits and hyphens.
+#       "name"          Name shown in Plasma's wallpaper settings (KPlugin.Name).
+#       "images"        Light (or only) variant, list of images:
+#         "file"        Name inside the package: WIDTHxHEIGHT.ext, which Plasma
+#                       uses to pick the best fit for the screen.
+#         "source"      Key of the download the image comes from.
+#         "extract"     Optional: path of the image inside that download, a ZIP
+#                       file.
+#         "sha256"      Checksum of the image itself (after extraction).
+#       "images_dark"   Dark variant, same format, optional.
 
 import argparse
 import contextlib
@@ -68,7 +68,7 @@ SYSTEM_TARGET = Path("/usr/local/share/wallpapers")
 PACKAGE_TARGET = "usr/share/wallpapers"
 # Written into every metadata.json; --uninstall deletes only wallpapers that have it.
 MARKER = "X-Microsoft-Wallpapers-Version"
-# Only official Microsoft sources; a domain also covers its subdomains.
+# Only official Microsoft sources are allowed; a domain also covers its subdomains.
 OFFICIAL_DOMAINS = ("microsoft.com", "microsoft.design", "aka.ms")
 VARIANTS = ("images", "images_dark")
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -79,8 +79,8 @@ class BuildError(Exception):
     pass
 
 
+# Python's JSON parser would silently keep the last of several duplicate keys.
 def unique_keys(pairs: list[tuple[str, object]]) -> dict:
-    """Load JSON objects, refusing duplicate keys instead of keeping the last."""
     result = {}
     for key, value in pairs:
         if key in result:
@@ -103,7 +103,6 @@ def official(url: str) -> bool:
 
 
 def check(manifest: dict) -> list[str]:
-    """Return the problems found in the manifest."""
     sources = manifest["sources"]
     problems = [
         f"sources/{name}: not an official Microsoft HTTPS URL"
@@ -136,7 +135,6 @@ def check(manifest: dict) -> list[str]:
 
 
 def groups(wallpapers: dict) -> dict[str, list[str]]:
-    """Return the wallpaper Ids of each group, sorted by group name."""
     result = {}
     for wallpaper_id, entry in wallpapers.items():
         result.setdefault(entry["group"], []).append(wallpaper_id)
@@ -144,7 +142,6 @@ def groups(wallpapers: dict) -> dict[str, list[str]]:
 
 
 def fetch(name: str, url: str, downloads: Path) -> Path:
-    """Return the file downloaded from url as name, downloading it if needed."""
     path = downloads / name
     if path.exists():
         return path
@@ -179,7 +176,6 @@ def fetch(name: str, url: str, downloads: Path) -> Path:
 
 
 def image_data(image: dict, sources: dict, downloads: Path) -> bytes:
-    """Return the verified content of a manifest image."""
     source = image["source"]
     path = fetch(source, sources[source], downloads)
     if "extract" in image:
@@ -204,7 +200,6 @@ def image_data(image: dict, sources: dict, downloads: Path) -> bytes:
 def write_wallpaper(
     wallpaper_id: str, entry: dict, manifest: dict, downloads: Path, target: Path
 ):
-    """Write one wallpaper package into target, replacing any previous copy."""
     common = manifest["metadata"]
     metadata = {
         **common,
@@ -233,8 +228,8 @@ def write_wallpaper(
         raise
 
 
+# Returns how many wallpapers failed.
 def write_all(wallpapers: dict, manifest: dict, downloads: Path, target: Path) -> int:
-    """Write the wallpapers into target and return how many failed."""
     failed = 0
     for wallpaper_id, entry in wallpapers.items():
         try:
@@ -246,7 +241,6 @@ def write_all(wallpapers: dict, manifest: dict, downloads: Path, target: Path) -
 
 
 def installed(target: Path) -> list[str]:
-    """Return the Ids of the wallpapers in target that this script installed."""
     found = []
     for path in sorted(target.glob("*/metadata.json")):
         try:
@@ -260,7 +254,7 @@ def installed(target: Path) -> list[str]:
 def install(wallpapers: dict, manifest: dict, downloads: Path, target: Path) -> int:
     target.mkdir(parents=True, exist_ok=True)
     failed = write_all(wallpapers, manifest, downloads, target)
-    # Wallpapers that an earlier version installed but the manifest dropped.
+    # Remove wallpapers that an earlier version installed but the manifest dropped.
     for wallpaper_id in installed(target):
         if wallpaper_id not in manifest["wallpapers"]:
             shutil.rmtree(target / wallpaper_id)
@@ -271,13 +265,13 @@ def install(wallpapers: dict, manifest: dict, downloads: Path, target: Path) -> 
 
 
 def uninstall(target: Path, only: set[str] | None) -> int:
-    """Uninstall installed wallpapers: those in only, or all if it is None."""
     wallpapers = [i for i in installed(target) if only is None or i in only]
     for wallpaper_id in wallpapers:
         shutil.rmtree(target / wallpaper_id)
     if wallpapers:
+        # This fails, as it should, if anything else is left in the folder.
         with contextlib.suppress(OSError):
-            target.rmdir()  # only if nothing else is left in it
+            target.rmdir()
     print(f"{len(wallpapers)} wallpapers uninstalled from {target}")
     return 0
 
@@ -354,7 +348,6 @@ def build_rpm(root: Path, work: Path, name: str, summary: str, version: str) -> 
 
 
 def package(fmt: str, selection: dict, manifest: dict, downloads: Path) -> int:
-    """Build one package per group in selection, which maps groups to Ids."""
     tool, provider, installer = {
         "deb": ("dpkg-deb", "dpkg", "apt"),
         "rpm": ("rpmbuild", "rpm-build", "dnf"),
@@ -470,7 +463,8 @@ def parse_args(by_group: dict[str, list[str]], version: str) -> argparse.Namespa
 
 
 def main() -> int:
-    os.umask(0o022)  # installed files must be readable by everyone, even under sudo
+    # Installed files must be readable by everyone, even under sudo.
+    os.umask(0o022)
     # Keep progress and errors in order when output goes to a log.
     sys.stdout.reconfigure(line_buffering=True)
     try:
