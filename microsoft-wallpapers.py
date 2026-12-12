@@ -135,7 +135,7 @@ def check(manifest: dict) -> list[str]:
 
 
 def groups(wallpapers: dict) -> dict[str, list[str]]:
-    result = {}
+    result: dict[str, list[str]] = {}
     for wallpaper_id, entry in wallpapers.items():
         result.setdefault(entry["group"], []).append(wallpaper_id)
     return dict(sorted(result.items()))
@@ -199,7 +199,7 @@ def image_data(image: dict, sources: dict, downloads: Path) -> bytes:
 
 def write_wallpaper(
     wallpaper_id: str, entry: dict, manifest: dict, downloads: Path, target: Path
-):
+) -> None:
     common = manifest["metadata"]
     metadata = {
         **common,
@@ -295,7 +295,14 @@ def build_deb(root: Path, name: str, summary: str, version: str) -> Path:
     )
     path = Path.cwd() / f"{name}_{version}_all.deb"
     # The images are compressed already; compressing them again only costs time.
-    command = ["dpkg-deb", "--root-owner-group", "-Znone", "--build", root, path]
+    command: list[str | Path] = [
+        "dpkg-deb",
+        "--root-owner-group",
+        "-Znone",
+        "--build",
+        root,
+        path,
+    ]
     subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
     return path
 
@@ -322,7 +329,7 @@ def build_rpm(root: Path, work: Path, name: str, summary: str, version: str) -> 
         f"{files}\n",
         encoding="utf-8",
     )
-    command = [
+    command: list[str | Path] = [
         "rpmbuild",
         "--quiet",
         "-bb",
@@ -466,7 +473,7 @@ def main() -> int:
     # Installed files must be readable by everyone, even under sudo.
     os.umask(0o022)
     # Keep progress and errors in order when output goes to a log.
-    sys.stdout.reconfigure(line_buffering=True)
+    sys.stdout.reconfigure(line_buffering=True)  # type: ignore[union-attr]
     try:
         with MANIFEST.open(encoding="utf-8") as file:
             manifest = json.load(file, object_pairs_hook=unique_keys)
