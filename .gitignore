@@ -1,6 +1,6 @@
-# Locally built packages
+# SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
+# SPDX-License-Identifier: CC0-1.0
+
 /*.deb
 /*.rpm
-
-# Claude Code session state
 /.claude/

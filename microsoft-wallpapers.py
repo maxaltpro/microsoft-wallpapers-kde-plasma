@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Maxim Altoukhov
+# SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
 # SPDX-License-Identifier: MIT
 """Install Microsoft wallpapers on KDE Plasma.
 

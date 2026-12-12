@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro> -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # Microsoft wallpapers for KDE Plasma
 
 Installs the desktop wallpapers Microsoft publishes as native Plasma
